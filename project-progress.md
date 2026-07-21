@@ -1,0 +1,283 @@
+# Project Progress — Playwright Automation Framework Template
+
+_Last updated: 2026-07-21 (Phase 0 scaffold complete)_
+
+---
+
+## 1. What This Project Is
+
+This is a **reusable Playwright test automation framework template**. It is designed to be a
+general-purpose starting point that can be pulled to any machine and used almost immediately for
+UI and API test automation.
+
+The template ships with all the common functionality a testing project needs already built and
+wired up. An engineer clones/pulls the repo and then only has to write the parts unique to their
+own application — primarily **page models** and **tests**.
+
+### What It Will Be Used For
+
+- Web UI automation testing
+- API automation testing
+- Hybrid UI + API testing (e.g. set up state via API, verify via UI)
+- A standardised base so multiple projects/teams share the same structure and conventions
+
+### Design Principles
+
+- **Ready to use** — clone and start writing tests; no lengthy setup.
+- **Easy for other engineers** — clear structure, strong defaults, good documentation.
+- **Feature toggles** — every optional feature can be switched on/off from a central settings
+  module. Heavier/opinionated features are **off by default** so the base stays lean, while
+  still being present and documented ("kitchen sink, toggled off").
+- **Self-documenting** — README, AGENTS.md, and CLAUDE.md explain how to use and extend it.
+
+### Key Decisions
+
+- **Scope:** Web + API.
+- **Stack:** TypeScript.
+- **Template style:** Kitchen-sink — everything included, heavier features disabled by default,
+  controlled via a typed settings/feature-flags module.
+- **Configuration approach:** A **single committed `.env` file** (NOT git-ignored) holds every
+  setting and feature flag, so an engineer cloning the repo sees all available options in one
+  place and misses nothing. Precedence: machine/CI env var → `.env` → code default.
+  - Trade-off accepted by owner: because `.env` is committed, secrets entered into it would be
+    committed to git. For a template this is the engineer's responsibility. A comment header in
+    `.env` (and a note in the README) will warn engineers not to commit real secrets and to use
+    a machine/CI override or their own git-ignored override file for credentials.
+- **Logging:** Lightweight custom wrapper around `console`; level via `LOG_LEVEL` env var.
+- **Reporting:** Playwright HTML report + Allure (wired up but toggled off by default).
+- **Architecture — hide the engine:** All framework internals live under `framework/`, separated
+  from the code an engineer writes (`pages/`, `tests/`). Engineers import from a single entry
+  point (`@framework`). Goal: an "empty framework" where the machinery reads like an installed
+  package the engineer doesn't need to open.
+- **Code style — explanatory comments:** Every class and function gets a comment above it
+  explaining its purpose, so an interested engineer can understand how it works.
+
+---
+
+## 2. Feature List — CONFIRMED (21 features)
+
+Legend: ⬜ Not started · 🟡 In progress · ✅ Complete · ⏸️ Deferred/optional
+
+**Stack:** TypeScript. The 21 features below are locked in for implementation. "Toggleable"
+features are wired to the central settings module and default **off**.
+
+### Core infrastructure
+- ⬜ 1. Central settings / feature-flags module _(backbone for all toggles)_
+- ⬜ 2. Authentication state reuse (`storageState` via global setup; multi-role capable)
+- ⬜ 3. Environment management (typed, validated `.env` per environment)
+- ⬜ 4. Custom fixtures architecture (extend `test` with pages, API clients, data)
+- ⬜ 5. Configurable logging (levels via env var, step logging, attached to reports)
+
+### Page & interaction layer
+- ⬜ 6. Page Object Model base class (`BasePage` with common helpers)
+- ⬜ 7. Custom locator/action helpers (resilient wrappers with retry + better errors)
+
+### Assertions & test authoring
+- ⬜ 8. Custom `expect` matchers (reusable domain matchers for cleaner assertions)
+- ⬜ 9. Wait / polling utilities (`waitForCondition` with backoff for API/eventual consistency)
+- ⬜ 10. BDD / Gherkin layer _(toggleable, off by default — `playwright-bdd`)_
+
+### Reporting & diagnostics
+- ⬜ 11. Rich reporting (Playwright HTML report + **Allure wired up but toggled off**)
+- ⬜ 12. Auto-artifacts on failure (screenshots, video, trace, **page source/HTML** — pre-configured)
+- ⬜ 13. Custom failure diagnostics (console logs + network logs + page state attached on failure)
+- ⬜ 14. Test tagging & grouping (`@smoke`, `@regression`, `@wip` + run scripts)
+- ⬜ 15. Performance / web-vitals capture (page-load timings + Core Web Vitals during runs)
+
+### Reliability & data
+- ⬜ 16. Retry & flake handling (configurable retries + flaky handling)
+- ⬜ 17. Test data cleanup registry (auto-teardown of data created during tests)
+- ⬜ 18. Secret masking (redact secrets & PII from logs, reports, traces)
+
+### Quality gates (toggleable)
+- ⬜ 19. Accessibility & visual testing _(toggleable, off by default — axe-core + snapshots)_
+
+### Tooling
+- ⬜ 20. Linting & formatting (ESLint + Prettier + strict TS + Husky pre-commit)
+
+### Documentation
+- ⬜ 21. Template docs: `README.md`, `AGENTS.md`, `CLAUDE.md` in root
+
+### Considered but NOT selected (deferred / future work)
+- **Test management integration** (TestRail / Xray / Azure Test Plans) — _deferred to future work._
+- Component objects · API request client · Test data / Faker factories · Database seed hooks ·
+  CI pipeline templates · Sharding config · Blob report merge · CI annotations reporter ·
+  Docker/devcontainer · Environment pre-flight health check · Auth token/JWT helpers ·
+  Data-driven helpers · Clock/time mocking · Geolocation/locale presets ·
+  Cross-browser/device matrix · Known-flaky quarantine · Email/SMS/OTP testing ·
+  Self-healing locators · Notifications · i18n helpers · CLI scaffolding ·
+  Soft-assertion helpers · Mobile emulation · Network mocking
+
+---
+
+## 3. Work Completed
+
+**Current phase:** Phase 0 complete ✅ — next up: Phase 1 (Core infrastructure).
+
+| Date       | Item | Notes |
+|------------|------|-------|
+| 2026-07-21 | Project kickoff & feature discussion | Agreed scope (Web + API) and kitchen-sink template style. Created this progress file. |
+| 2026-07-21 | Feature selection confirmed | Locked in 20 features (13 core + 7 from second research round). See Section 2. |
+| 2026-07-21 | Feature set finalised (21) | TypeScript confirmed. Allure wired up but toggled off. Test management integration deferred to future work. Logging + linting/formatting pulled back in. |
+| 2026-07-21 | Config approach decided | Single committed `.env` file holds ALL settings + feature flags (Option B). Secret hygiene is the engineer's responsibility; warning header to be included. |
+| 2026-07-21 | **Phase 0 — Scaffold complete** ✅ | Created `package.json`, `tsconfig.json` (with `@framework` alias), base `playwright.config.ts`, committed `.env` (all keys + secrets warning header), `.gitignore` (ignores `.auth/`, keeps `.env`), `framework/index.ts` barrel, engineer folders (`pages/ tests/ features/ steps/ examples/`), and a scaffold smoke test. Verified: `npm install` OK, `tsc --noEmit` clean, `playwright test` passes 1/1. |
+
+---
+
+## 4. How It's Going / Notes
+
+- **2026-07-21** — Project started with a discussion of desired features. Owner provided an initial
+  wishlist (auth reuse, logging, settings toggles, README/AGENTS/CLAUDE templates). A candidate
+  top-20 feature list was produced. Next step: owner selects the features to implement, then an
+  implementation plan is drawn up before any framework code is written.
+- **2026-07-21** — Features finalised (21), full implementation plan drafted (Section 6), then
+  **Phase 0 (scaffold) built and verified**. The toolchain runs, the `@framework` alias resolves,
+  and a smoke test passes. Foundation is solid and ready for Phase 1 (settings module → env →
+  logging + secret masking → custom fixtures). Going well and on track.
+
+---
+
+## 5. Open Questions / Decisions Pending
+
+- [x] Final selection of features to implement — **DONE** (21 features, see Section 2).
+- [x] Language/runner — **TypeScript**.
+- [x] Reporting — **Playwright HTML + Allure wired up but toggled off**.
+- [x] Test management integration — **deferred to future work**.
+- [x] Baseline tooling — **logging + linting/formatting pulled back in**.
+- [x] Logging library — **lightweight custom wrapper** around `console`, levels via
+  `LOG_LEVEL` env var (machine/CI → `.env` file → code default `INFO`). (Feature #5)
+
+---
+
+## 6. Implementation Plan
+
+### 6.1 Guiding principles
+
+1. **Separate the "engine" from the engineer's code.** Everything the framework does internally
+   lives under a single `framework/` directory that a day-to-day user never needs to open. The
+   code an engineer actually writes — **page models** and **tests** (and optional BDD files) —
+   lives in clearly separated top-level folders. Mental model: _an empty framework that engineers
+   fill in, with all the machinery tucked away like an installed package._
+2. **Import from one door.** `framework/index.ts` is the single public entry point. Engineers
+   write `import { test, expect, BasePage } from '@framework'` — a TypeScript path alias — and
+   never reach into framework internals with deep relative paths. This reinforces the "it's just
+   a package" feel and lets us refactor internals freely.
+3. **Explain everything with comments.** Every class and every function gets a comment above it
+   describing what it is for, so a curious engineer can understand how it works without needing
+   external docs. (TSDoc-style `/** ... */`.)
+4. **Everything is a setting.** No feature reads `process.env` directly except the settings
+   module. All config and feature flags flow from `.env` → settings module → the rest of the
+   framework.
+
+### 6.2 Folder structure
+
+Legend: 🔒 = framework internals (engineers rarely open) · 👤 = engineer's own code
+
+```
+playwright-template/
+├── .env                        🔒→👤  ALL settings + feature flags (committed, Option B)
+├── playwright.config.ts        🔒     Root config; reads values from the settings module
+├── tsconfig.json               🔒     Includes the "@framework" path alias
+├── package.json                🔒
+├── .eslintrc / .prettierrc     🔒     Linting & formatting (Feature #20)
+├── .husky/                     🔒     Pre-commit hooks (Feature #20)
+├── README.md                   👤     How to use the template (Feature #21)
+├── AGENTS.md                   👤     Guidance for AI agents (Feature #21)
+├── CLAUDE.md                   👤     Guidance for Claude Code (Feature #21)
+├── project-progress.md                This file
+│
+├── framework/                  🔒  THE ENGINE — engineers rarely need to open this
+│   ├── index.ts                     Single public entry point (barrel export)
+│   ├── config/
+│   │   ├── settings.ts              Typed settings + feature flags object (Feature #1)
+│   │   └── env.ts                   .env loader + typed getters getBool/getStr/getNum (#3)
+│   ├── fixtures/
+│   │   └── test.ts                  Extended `test`/`expect` — wires everything in (#4)
+│   ├── auth/
+│   │   └── auth.setup.ts            Global setup: login once, save storageState (#2)
+│   ├── core/
+│   │   ├── BasePage.ts              Base class all page models extend (#6)
+│   │   └── BaseComponent.ts         (optional base for reusable UI components) (#6)
+│   ├── helpers/
+│   │   ├── actions.ts               Resilient click/fill/etc. wrappers (#7)
+│   │   └── wait.ts                  waitForCondition + polling utilities (#9)
+│   ├── logging/
+│   │   ├── logger.ts                Lightweight level-based logger (#5)
+│   │   └── mask.ts                  Secret/PII masking used by the logger (#18)
+│   ├── assertions/
+│   │   └── matchers.ts              Custom expect matchers via expect.extend (#8)
+│   ├── reporting/
+│   │   ├── diagnostics.ts           On-failure console/network/page-state capture (#13)
+│   │   ├── artifacts.ts             On-failure screenshot/video/trace/HTML source (#12)
+│   │   └── webVitals.ts             Performance / Core Web Vitals capture (#15)
+│   ├── quality/
+│   │   ├── a11y.ts                  axe-core accessibility checks (#19, toggleable)
+│   │   └── visual.ts               Visual snapshot helpers (#19, toggleable)
+│   ├── data/
+│   │   └── cleanupRegistry.ts       Register-and-auto-teardown created test data (#17)
+│   └── bdd/
+│       └── (playwright-bdd config)  BDD/Gherkin wiring (#10, toggleable)
+│
+├── pages/                      👤  ENGINEER WRITES HERE — page models (extend BasePage)
+│   └── .gitkeep                     (ships empty with an example to copy)
+│
+├── tests/                      👤  ENGINEER WRITES HERE — test specs
+│   └── .gitkeep                     (ships empty with an example to copy)
+│
+├── features/                   👤  ENGINEER WRITES HERE — .feature files (BDD, optional)
+├── steps/                      👤  ENGINEER WRITES HERE — step definitions (BDD, optional)
+└── examples/                   👤  One sample page model + test to copy from (deletable)
+```
+
+> The clean separation means an engineer's mental space is just `.env`, `pages/`, `tests/`,
+> and the three docs. Everything in `framework/` is "installed machinery."
+
+### 6.3 Settings module design (the backbone — built first)
+
+- `framework/config/env.ts` loads `.env` (via `dotenv`) and exposes typed getters with defaults:
+  `getBool('AUTH_REUSE_ENABLED', false)`, `getStr('BASE_URL', '...')`, `getNum('RETRIES', 0)`.
+  Precedence is automatic: machine/CI env var → `.env` → default passed in code.
+- `framework/config/settings.ts` builds one strongly-typed `settings` object, grouped by area
+  (e.g. `settings.features.*` for toggles, `settings.timeouts.*`, `settings.logging.*`). This is
+  the ONLY place that reads env values; everything else imports `settings`.
+- `playwright.config.ts` and all features read from `settings`, so behaviour is driven entirely
+  by the committed `.env`.
+- `.env` opens with a comment header: every key documented, plus the warning not to commit real
+  secrets into it.
+
+### 6.4 Build order (phases)
+
+Each phase builds on the previous. We review after each phase before moving on.
+
+- **Phase 0 — Scaffold:** `package.json`, `tsconfig.json` (+ `@framework` alias), base
+  `playwright.config.ts`, folder skeleton, committed `.env` with all keys + header.
+- **Phase 1 — Core infrastructure:** settings (#1) → env management (#3) → logging (#5) +
+  secret masking (#18) → custom fixtures (#4). Wires the extended `test`/`expect` engineers use.
+- **Phase 2 — Auth reuse (#2):** global `auth.setup.ts` project saving `storageState`; toggled
+  by `settings.features.authReuse`.
+- **Phase 3 — Page & interaction:** `BasePage` (#6) → action helpers (#7) → wait/polling (#9).
+- **Phase 4 — Assertions:** custom `expect` matchers (#8).
+- **Phase 5 — Reporting & diagnostics:** HTML + Allure toggled off (#11) → auto-artifacts on
+  failure incl. page source (#12) → failure diagnostics (#13) → tagging & run scripts (#14) →
+  web-vitals capture (#15).
+- **Phase 6 — Reliability & data:** retry/flake handling (#16) → test data cleanup registry (#17).
+- **Phase 7 — Quality gates (toggleable):** accessibility + visual (#19).
+- **Phase 8 — BDD (toggleable):** `playwright-bdd` wiring + example feature/steps (#10).
+- **Phase 9 — Tooling:** ESLint + Prettier + strict TS + Husky pre-commit (#20).
+- **Phase 10 — Documentation & examples:** README, AGENTS.md, CLAUDE.md, and one example
+  page model + test in `examples/` (#21).
+
+### 6.5 Dependencies (npm)
+
+| Area | Package(s) |
+|------|-----------|
+| Test runner | `@playwright/test` |
+| Env loading | `dotenv` |
+| Reporting (Allure) | `allure-playwright` |
+| BDD (toggleable) | `playwright-bdd` |
+| Accessibility (toggleable) | `@axe-core/playwright` |
+| Visual testing | _built into Playwright (`toHaveScreenshot`) — no extra dep_ |
+| Web-vitals | `web-vitals` (or native Performance API — TBD at build) |
+| Linting/formatting | `eslint`, `@typescript-eslint/*`, `prettier`, `eslint-config-prettier` |
+| Pre-commit hooks | `husky`, `lint-staged` |
+| Logging, masking, matchers, waits, cleanup registry | _custom code — no dependency_ |

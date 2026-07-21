@@ -1,0 +1,33 @@
+{
+  // TypeScript configuration for the whole template.
+  // The "paths" alias below is what lets engineers write:  import { test } from '@framework'
+  // instead of long relative paths into the framework/ engine.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      // Single public entry point to the framework engine.
+      "@framework": ["framework/index.ts"],
+      // Direct access to internals when genuinely needed (rare for engineers).
+      "@framework/*": ["framework/*"]
+    }
+  },
+  "include": [
+    "framework",
+    "pages",
+    "tests",
+    "steps",
+    "examples",
+    "playwright.config.ts"
+  ],
+  "exclude": ["node_modules"]
+}

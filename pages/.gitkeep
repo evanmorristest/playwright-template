@@ -1,0 +1,3 @@
+# Page models go here.
+# Create classes that extend BasePage (from '@framework') to model your app's pages.
+# This folder ships empty — see examples/ for a sample to copy.
