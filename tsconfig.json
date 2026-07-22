@@ -5,20 +5,24 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "module": "CommonJS",
-    "moduleResolution": "Node",
+    // NodeNext is the modern, future-proof module mode for a Node project and
+    // replaces the deprecated "Node"/"node10" resolution (removed in TS 7.0).
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "noEmit": true,
-    "baseUrl": ".",
+    // Path aliases no longer need "baseUrl" (deprecated in TS 6.0). Prefix each
+    // mapping with "./" so paths resolve relative to this file's directory.
     "paths": {
       // Single public entry point to the framework engine.
-      "@framework": ["framework/index.ts"],
+      "@framework": ["./framework/index.ts"],
       // Direct access to internals when genuinely needed (rare for engineers).
-      "@framework/*": ["framework/*"]
+      "@framework/*": ["./framework/*"]
     }
   },
   "include": [
