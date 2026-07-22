@@ -10,6 +10,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import { settings } from './framework/config/settings';
 import { authStatePath } from './framework/auth/auth';
+import { reporters } from './framework/reporting/reporters';
 
 // Auth reuse (Feature #2): when enabled, a 'setup' project runs first to log in
 // and save storageState, and the main project reuses it. Toggled from .env.
@@ -35,8 +36,8 @@ export default defineConfig({
     timeout: settings.timeouts.expect,
   },
 
-  // Reporting (Feature #11) — Allure is added conditionally in a later phase.
-  reporter: [['list'], ['html', { open: 'never' }]],
+  // Reporting (Feature #11) — HTML always on; Allure added when ALLURE_ENABLED=true.
+  reporter: reporters(),
 
   use: {
     baseURL: settings.environment.baseUrl,

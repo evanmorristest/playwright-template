@@ -51,5 +51,9 @@ export type { PollOptions } from './helpers/wait';
 // Shared common utilities.
 export { sleep } from './common/time';
 
+// Performance / web-vitals capture (Feature #15) — for manual use if wanted.
+export { getPerformanceMetrics } from './reporting/webVitals';
+export type { PerformanceMetrics } from './reporting/webVitals';
+
 // Shared types.
 export type { LogLevel, TraceMode, ScreenshotMode, VideoMode } from './constants';

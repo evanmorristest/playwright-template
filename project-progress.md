@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-22 (Phase 4 custom expect matchers complete)_
+_Last updated: 2026-07-22 (Phase 5 reporting & diagnostics complete)_
 
 ---
 
@@ -67,7 +67,7 @@ features are wired to the central settings module and default **off**.
 - ✅ 3. Environment management (typed `.env` loader `env.ts` with fail-fast validation)
 - ✅ 4. Custom fixtures architecture (`fixtures/test.ts` — `log` fixture; grows each phase)
 - ✅ 5. Configurable logging (`logger.ts`; levels incl. TRACE for framework internals.
-  _Report/step attachment added in Phase 5._)
+  Logs appear in the HTML report via Playwright's stdout capture.)
 
 ### Page & interaction layer
 - ✅ 6. Page Object Model base class (`core/BasePage.ts` — lifecycle + logged interaction helpers)
@@ -79,16 +79,16 @@ features are wired to the central settings module and default **off**.
 - ⬜ 10. BDD / Gherkin layer _(toggleable, off by default — `playwright-bdd`)_
 
 ### Reporting & diagnostics
-- ⬜ 11. Rich reporting (Playwright HTML report + **Allure wired up but toggled off**)
-- ⬜ 12. Auto-artifacts on failure (screenshots, video, trace, **page source/HTML** — pre-configured)
-- ⬜ 13. Custom failure diagnostics (console logs + network logs + page state attached on failure)
-- ⬜ 14. Test tagging & grouping (`@smoke`, `@regression`, `@wip` + run scripts)
-- ⬜ 15. Performance / web-vitals capture (page-load timings + Core Web Vitals during runs)
+- ✅ 11. Rich reporting (`reporting/reporters.ts` — HTML always on; Allure added when `ALLURE_ENABLED=true`)
+- ✅ 12. Auto-artifacts on failure (screenshot/video/trace via config + **page-source HTML** via diagnostics)
+- ✅ 13. Custom failure diagnostics (`reporting/diagnostics.ts` — console + network + page state, masked, on failure)
+- ✅ 14. Test tagging & grouping (`@smoke`/`@regression`/`@wip` conventions + npm run scripts)
+- ✅ 15. Performance / web-vitals capture (`reporting/webVitals.ts` — native Performance API, no dependency)
 
 ### Reliability & data
 - ⬜ 16. Retry & flake handling (configurable retries + flaky handling)
 - ⬜ 17. Test data cleanup registry (auto-teardown of data created during tests)
-- ✅ 18. Secret masking (`mask.ts`; redacts from logs now. _Report/trace redaction in Phase 5._)
+- ✅ 18. Secret masking (`mask.ts`; redacts logs AND report attachments — verified end-to-end in Phase 5)
 
 ### Quality gates (toggleable)
 - ⬜ 19. Accessibility & visual testing _(toggleable, off by default — axe-core + snapshots)_
@@ -113,7 +113,7 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** Phase 4 complete ✅ — next up: Phase 5 (Reporting & diagnostics).
+**Current phase:** Phase 5 complete ✅ — next up: Phase 6 (Reliability & data).
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -128,6 +128,7 @@ features are wired to the central settings module and default **off**.
 | 2026-07-22 | **Phase 3 — Page & interaction layer complete** ✅ | Built `core/BasePage.ts` (abstract base: `page` + scoped logger + `path`; `goto`/`waitUntilReady`/`title`/`url`; protected logged `click`/`fill`/`readText`), `helpers/actions.ts` (`clickElement`/`fillField`/`getText`/`isVisible` — TRACE logging + context-rich errors, no reinvented waiting), `helpers/wait.ts` (`waitForCondition`/`waitForResult` with backoff), `common/time.ts` (`sleep`), and `POLLING` constants. Features done: #6, #7, #9. Verified via temp spec (4/4 passed): actions drive the DOM, polling resolves + times out correctly, BasePage constructs. `tsc` clean. |
 | 2026-07-22 | Reference examples added | Added `examples/pages/LoginPage.example.ts` + `DashboardPage.example.ts` (page-model patterns), `examples/tests/login.spec.example.ts` (page-model-driven tests, web-first assertions, tags), `examples/tests/api-polling.spec.example.ts` (standalone `waitForResult`), and `examples/README.md` (style guide). Type-checked by `tsc`; excluded from the runner (only `tests/` runs). |
 | 2026-07-22 | **Phase 4 — Custom expect matchers complete** ✅ | Built `assertions/matchers.ts` via `expect.extend` with `toBeWithinRange`/`toBeValidEmail`/`toBeValidUrl`/`toBeOneOf`, plus `PlaywrightTest.Matchers` global augmentation for full typing/auto-complete. Wired the extended `expect` through `fixtures/test.ts` so `@framework`'s `expect` carries them. Added `examples/tests/custom-matchers.spec.example.ts`. Feature done: #8. Verified (temp spec, 2/2): matchers pass, negate with `.not`, and emit helpful failure messages; `tsc` clean. |
+| 2026-07-22 | **Phase 5 — Reporting & diagnostics complete** ✅ | Built `reporting/reporters.ts` (HTML always; Allure when `ALLURE_ENABLED=true`), `reporting/diagnostics.ts` (collects console+network; on failure attaches `console.log`/`network.log`/`page-state.txt`/`page-source.html`, all masked), `reporting/webVitals.ts` (native Performance API metrics attached as `web-vitals.json`). Overrode the `page` fixture (only engages for page tests — API tests don't launch a browser). Added `allure-playwright` dep + `wip`/`allure:*` npm scripts. Features done: #11–#15; #18 extended to reports. Verified (JSON reporter): all attachments present on failure; screenshot/video/trace auto-attach; Allure toggles on/off; **masking of a page-logged secret confirmed by decoding the attachment** (`***REDACTED***`, raw secret absent). `tsc` clean. |
 
 ---
 
@@ -162,6 +163,13 @@ features are wired to the central settings module and default **off**.
 - **2026-07-22** — **Phase 4 (custom expect matchers) built and verified.** Reusable, fully-typed
   matchers extend the `@framework` `expect`; engineers get them (and their own additions) with the
   same import they already use. 10 of 21 features done. On track.
+- **2026-07-22** — **Phase 5 (reporting & diagnostics) built and verified.** The template now
+  produces rich failure evidence automatically: screenshots/video/trace plus console, network,
+  page state, and full page source — all secret-masked — attached only on failure, with web-vitals
+  captured per run when enabled and Allure available behind its flag. Chose the native Performance
+  API over a `web-vitals` dependency. Overriding the `page` fixture keeps API-only tests
+  browser-free. Verified attachments and secret redaction by decoding the JSON report. 15 of 21
+  features done — reporting is a big usability win for engineers debugging failures. On track.
 
 ---
 
