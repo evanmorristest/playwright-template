@@ -27,11 +27,13 @@
   },
   "include": [
     "framework",
+    "framework-tests",
     "pages",
     "tests",
     "steps",
     "examples",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "playwright.framework.config.ts"
   ],
   "exclude": ["node_modules"]
 }

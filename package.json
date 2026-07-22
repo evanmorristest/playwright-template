@@ -15,6 +15,7 @@
     "smoke": "playwright test --grep @smoke",
     "regression": "playwright test --grep @regression",
     "wip": "playwright test --grep @wip",
+    "test:framework": "playwright test -c playwright.framework.config.ts",
     "codegen": "playwright codegen",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",

@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-22 (Phase 5 reporting & diagnostics complete)_
+_Last updated: 2026-07-22 (Phase 5 complete + framework self-tests added)_
 
 ---
 
@@ -128,7 +128,8 @@ features are wired to the central settings module and default **off**.
 | 2026-07-22 | **Phase 3 — Page & interaction layer complete** ✅ | Built `core/BasePage.ts` (abstract base: `page` + scoped logger + `path`; `goto`/`waitUntilReady`/`title`/`url`; protected logged `click`/`fill`/`readText`), `helpers/actions.ts` (`clickElement`/`fillField`/`getText`/`isVisible` — TRACE logging + context-rich errors, no reinvented waiting), `helpers/wait.ts` (`waitForCondition`/`waitForResult` with backoff), `common/time.ts` (`sleep`), and `POLLING` constants. Features done: #6, #7, #9. Verified via temp spec (4/4 passed): actions drive the DOM, polling resolves + times out correctly, BasePage constructs. `tsc` clean. |
 | 2026-07-22 | Reference examples added | Added `examples/pages/LoginPage.example.ts` + `DashboardPage.example.ts` (page-model patterns), `examples/tests/login.spec.example.ts` (page-model-driven tests, web-first assertions, tags), `examples/tests/api-polling.spec.example.ts` (standalone `waitForResult`), and `examples/README.md` (style guide). Type-checked by `tsc`; excluded from the runner (only `tests/` runs). |
 | 2026-07-22 | **Phase 4 — Custom expect matchers complete** ✅ | Built `assertions/matchers.ts` via `expect.extend` with `toBeWithinRange`/`toBeValidEmail`/`toBeValidUrl`/`toBeOneOf`, plus `PlaywrightTest.Matchers` global augmentation for full typing/auto-complete. Wired the extended `expect` through `fixtures/test.ts` so `@framework`'s `expect` carries them. Added `examples/tests/custom-matchers.spec.example.ts`. Feature done: #8. Verified (temp spec, 2/2): matchers pass, negate with `.not`, and emit helpful failure messages; `tsc` clean. |
-| 2026-07-22 | **Phase 5 — Reporting & diagnostics complete** ✅ | Built `reporting/reporters.ts` (HTML always; Allure when `ALLURE_ENABLED=true`), `reporting/diagnostics.ts` (collects console+network; on failure attaches `console.log`/`network.log`/`page-state.txt`/`page-source.html`, all masked), `reporting/webVitals.ts` (native Performance API metrics attached as `web-vitals.json`). Overrode the `page` fixture (only engages for page tests — API tests don't launch a browser). Added `allure-playwright` dep + `wip`/`allure:*` npm scripts. Features done: #11–#15; #18 extended to reports. Verified (JSON reporter): all attachments present on failure; screenshot/video/trace auto-attach; Allure toggles on/off; **masking of a page-logged secret confirmed by decoding the attachment** (`***REDACTED***`, raw secret absent). `tsc` clean. |
+| 2026-07-22 | **Phase 5 — Reporting & diagnostics complete** ✅ | Built `reporting/reporters.ts` (HTML always; Allure when `ALLURE_ENABLED=true`), `reporting/diagnostics.ts` (collects console+network; on failure attaches `console.log`/`network.log`/`page-state.txt`/`page-source.html`, all masked), `reporting/webVitals.ts` (native Performance API metrics attached as `web-vitals.json`). Overrode the `page` fixture (only engages for page tests — API tests don't launch a browser). Added `allure-playwright` dep + `wip`/`allure:*` npm scripts. Features done: #11–#15; #18 extended to reports. Verified (JSON reporter): all attachments present on failure; screenshot/video auto-attach; Allure toggles on/off; **masking of a page-logged secret confirmed by decoding the attachment** (`***REDACTED***`, raw secret absent). `tsc` clean. |
+| 2026-07-22 | **Framework self-tests added** ✅ | Added isolated engine regression suite in `framework-tests/` with its own `playwright.framework.config.ts` (run via `npm run test:framework`; NOT run by `npm test`). Covers mask, matchers, wait, env/settings, auth paths, diagnostics (via fake TestInfo — asserts masked attachments + none-on-pass), and web-vitals metric shape. 16/16 pass; isolation verified (`npm test` sees only `tests/`). This also closes the earlier gaps: diagnostics attachment + masking now regression-tested, and web-vitals content asserted. |
 
 ---
 
@@ -170,6 +171,10 @@ features are wired to the central settings module and default **off**.
   API over a `web-vitals` dependency. Overriding the `page` fixture keeps API-only tests
   browser-free. Verified attachments and secret redaction by decoding the JSON report. 15 of 21
   features done — reporting is a big usability win for engineers debugging failures. On track.
+- **2026-07-22** — **Added framework self-tests** in an isolated `framework-tests/` folder with its
+  own config, run only via `npm run test:framework` (kept out of engineers' `tests/`). 16 tests
+  green. These lock in Phase 5 behaviour (diagnostics + masking) and other engine pieces against
+  regression as we keep building. Convention going forward: add a self-test when changing the engine.
 
 ---
 
