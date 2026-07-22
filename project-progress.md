@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-22 (Phase 5 complete + framework self-tests added)_
+_Last updated: 2026-07-22 (Phase 6 reliability & data complete)_
 
 ---
 
@@ -86,8 +86,8 @@ features are wired to the central settings module and default **off**.
 - ✅ 15. Performance / web-vitals capture (`reporting/webVitals.ts` — native Performance API, no dependency)
 
 ### Reliability & data
-- ⬜ 16. Retry & flake handling (configurable retries + flaky handling)
-- ⬜ 17. Test data cleanup registry (auto-teardown of data created during tests)
+- ✅ 16. Retry & flake handling (configurable `RETRIES` + `reporting/flakyReporter.ts` summary)
+- ✅ 17. Test data cleanup registry (`data/cleanupRegistry.ts` + `cleanup` fixture, LIFO, gated)
 - ✅ 18. Secret masking (`mask.ts`; redacts logs AND report attachments — verified end-to-end in Phase 5)
 
 ### Quality gates (toggleable)
@@ -113,7 +113,7 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** Phase 5 complete ✅ — next up: Phase 6 (Reliability & data).
+**Current phase:** Phase 6 complete ✅ — next up: Phase 7 (Quality gates — a11y + visual, toggleable).
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -130,6 +130,7 @@ features are wired to the central settings module and default **off**.
 | 2026-07-22 | **Phase 4 — Custom expect matchers complete** ✅ | Built `assertions/matchers.ts` via `expect.extend` with `toBeWithinRange`/`toBeValidEmail`/`toBeValidUrl`/`toBeOneOf`, plus `PlaywrightTest.Matchers` global augmentation for full typing/auto-complete. Wired the extended `expect` through `fixtures/test.ts` so `@framework`'s `expect` carries them. Added `examples/tests/custom-matchers.spec.example.ts`. Feature done: #8. Verified (temp spec, 2/2): matchers pass, negate with `.not`, and emit helpful failure messages; `tsc` clean. |
 | 2026-07-22 | **Phase 5 — Reporting & diagnostics complete** ✅ | Built `reporting/reporters.ts` (HTML always; Allure when `ALLURE_ENABLED=true`), `reporting/diagnostics.ts` (collects console+network; on failure attaches `console.log`/`network.log`/`page-state.txt`/`page-source.html`, all masked), `reporting/webVitals.ts` (native Performance API metrics attached as `web-vitals.json`). Overrode the `page` fixture (only engages for page tests — API tests don't launch a browser). Added `allure-playwright` dep + `wip`/`allure:*` npm scripts. Features done: #11–#15; #18 extended to reports. Verified (JSON reporter): all attachments present on failure; screenshot/video auto-attach; Allure toggles on/off; **masking of a page-logged secret confirmed by decoding the attachment** (`***REDACTED***`, raw secret absent). `tsc` clean. |
 | 2026-07-22 | **Framework self-tests added** ✅ | Added isolated engine regression suite in `framework-tests/` with its own `playwright.framework.config.ts` (run via `npm run test:framework`; NOT run by `npm test`). Covers mask, matchers, wait, env/settings, auth paths, diagnostics (via fake TestInfo — asserts masked attachments + none-on-pass), and web-vitals metric shape. 16/16 pass; isolation verified (`npm test` sees only `tests/`). This also closes the earlier gaps: diagnostics attachment + masking now regression-tested, and web-vitals content asserted. |
+| 2026-07-22 | **Phase 6 — Reliability & data complete** ✅ | #16: retries already configurable via `RETRIES`; added `reporting/flakyReporter.ts` (end-of-run summary of tests that passed only on retry) to the reporter list. #17: `data/cleanupRegistry.ts` (`register`/`runAll` — LIFO, error-tolerant) + a `cleanup` fixture that auto-runs teardowns after each test, gated by `DATA_CLEANUP_ENABLED`. Added 2 self-tests (18/18 green). Verified flaky reporter with a `testInfo.retry`-based flaky test (reported correctly); **incidentally confirmed trace-on-first-retry attaches** (earlier gap closed). `tsc` clean. |
 
 ---
 
@@ -175,6 +176,10 @@ features are wired to the central settings module and default **off**.
   own config, run only via `npm run test:framework` (kept out of engineers' `tests/`). 16 tests
   green. These lock in Phase 5 behaviour (diagnostics + masking) and other engine pieces against
   regression as we keep building. Convention going forward: add a self-test when changing the engine.
+- **2026-07-22** — **Phase 6 (reliability & data) built and verified.** Retries stay env-driven;
+  a flaky reporter now makes retry-flakiness visible at end of run. The cleanup registry + fixture
+  give tests a simple, safe way to tear down data they create (LIFO, failures tolerated), toggled
+  off-able. 17 of 21 features done. Remaining: BDD (#10), a11y/visual (#19), linting (#20), docs (#21).
 
 ---
 

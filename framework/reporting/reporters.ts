@@ -12,7 +12,12 @@ import { settings } from '../config/settings';
 
 /** The reporter configuration, driven by settings. */
 export function reporters(): ReporterDescription[] {
-  const list: ReporterDescription[] = [['list'], ['html', { open: 'never' }]];
+  const list: ReporterDescription[] = [
+    ['list'],
+    ['html', { open: 'never' }],
+    // Flake visibility (Feature #16). Path is resolved relative to the config file.
+    ['./framework/reporting/flakyReporter.ts'],
+  ];
   if (settings.features.allure) {
     list.push(['allure-playwright']);
   }

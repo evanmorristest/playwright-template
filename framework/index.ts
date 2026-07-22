@@ -55,5 +55,9 @@ export { sleep } from './common/time';
 export { getPerformanceMetrics } from './reporting/webVitals';
 export type { PerformanceMetrics } from './reporting/webVitals';
 
+// Test-data cleanup registry (Feature #17).
+export { CleanupRegistry } from './data/cleanupRegistry';
+export type { CleanupTask } from './data/cleanupRegistry';
+
 // Shared types.
 export type { LogLevel, TraceMode, ScreenshotMode, VideoMode } from './constants';

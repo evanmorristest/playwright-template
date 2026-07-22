@@ -17,6 +17,7 @@ import { settings } from '../config/settings';
 import { getLogger, type Logger } from '../logging/logger';
 import { collectDiagnostics } from '../reporting/diagnostics';
 import { attachWebVitals } from '../reporting/webVitals';
+import { CleanupRegistry } from '../data/cleanupRegistry';
 // The extended expect carries the framework's custom matchers (Feature #8).
 import { expect } from '../assertions/matchers';
 
@@ -24,6 +25,8 @@ import { expect } from '../assertions/matchers';
 export interface TemplateFixtures {
   /** A logger scoped to the current test's title. */
   log: Logger;
+  /** Registry for test-data teardown; auto-run after the test (Feature #17). */
+  cleanup: CleanupRegistry;
 }
 
 /** The template's `test` — use this (via '@framework') instead of Playwright's. */
@@ -31,6 +34,15 @@ export const test = base.extend<TemplateFixtures>({
   // Provide a per-test logger, scoped to the test title for easy correlation.
   log: async ({}, use, testInfo) => {
     await use(getLogger(testInfo.title));
+  },
+
+  // Provide a cleanup registry and auto-run its tasks after the test.
+  cleanup: async ({}, use) => {
+    const registry = new CleanupRegistry();
+    await use(registry);
+    if (settings.features.dataCleanup) {
+      await registry.runAll();
+    }
   },
 
   // Override `page` to add diagnostics + web-vitals around the test body.
