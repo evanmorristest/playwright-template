@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-22 (Phase 2 authentication reuse complete)_
+_Last updated: 2026-07-22 (Phase 3 page & interaction layer complete)_
 
 ---
 
@@ -70,12 +70,12 @@ features are wired to the central settings module and default **off**.
   _Report/step attachment added in Phase 5._)
 
 ### Page & interaction layer
-- ⬜ 6. Page Object Model base class (`BasePage` with common helpers)
-- ⬜ 7. Custom locator/action helpers (resilient wrappers with retry + better errors)
+- ✅ 6. Page Object Model base class (`core/BasePage.ts` — lifecycle + logged interaction helpers)
+- ✅ 7. Custom locator/action helpers (`helpers/actions.ts` — logged, context-rich errors)
 
 ### Assertions & test authoring
 - ⬜ 8. Custom `expect` matchers (reusable domain matchers for cleaner assertions)
-- ⬜ 9. Wait / polling utilities (`waitForCondition` with backoff for API/eventual consistency)
+- ✅ 9. Wait / polling utilities (`helpers/wait.ts` — `waitForCondition`/`waitForResult` with backoff)
 - ⬜ 10. BDD / Gherkin layer _(toggleable, off by default — `playwright-bdd`)_
 
 ### Reporting & diagnostics
@@ -113,7 +113,7 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** Phase 2 complete ✅ — next up: Phase 3 (Page & interaction layer).
+**Current phase:** Phase 3 complete ✅ — next up: Phase 4 (Assertions — custom `expect` matchers).
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -125,6 +125,8 @@ features are wired to the central settings module and default **off**.
 | 2026-07-21 | **Phase 1 — Core infrastructure complete** ✅ | Built `constants/` (env keys, defaults, derived types — no magic values), `config/env.ts` (typed fail-fast env getters — only module reading process.env), `config/settings.ts` (single typed settings object), `logging/logger.ts` (level-based, incl. TRACE for framework internals), `logging/mask.ts` (secret/PII redaction), `fixtures/test.ts` (extended `test` + `log` fixture). Refactored `playwright.config.ts` to read from `settings`. Features done: #1, #3, #4, #5, #18. Verified: `tsc` clean; INFO run shows only user logs + TRACE hidden; `LOG_LEVEL=TRACE` override reveals framework logs (precedence works); masking redaction test passed. |
 | 2026-07-21 | tsconfig modernised | Fixed deprecated options flagged by editor (removed in TS 7.0): `moduleResolution "Node"` → `NodeNext` (+ `module: NodeNext`), removed deprecated `baseUrl` (paths now `./`-prefixed), added explicit `types: ["node"]` so `process` resolves in editors. Verified `tsc` clean + tests pass. |
 | 2026-07-22 | **Phase 2 — Authentication reuse complete** ✅ | Built `framework/auth/auth.ts` (plumbing: `authStatePath(role)`, `credentialsFor(role)`, `saveAuthState(page, role)` — role-capable). Wired `playwright.config.ts` to conditionally add a `setup` project + `dependencies` + `storageState` when `AUTH_REUSE_ENABLED=true` (main project `testIgnore`s `*.setup.ts`). App-specific login stays in engineer space: added `examples/auth.setup.example.ts` to copy into `tests/auth.setup.ts`. Feature done: #2. Verified: default (auth off) passes; with auth ON a temp setup ran first, saved `.auth/state.json`, and chromium reused it (2/2 passed). Installed Chromium via `npx playwright install chromium` (browsers weren't present). |
+| 2026-07-22 | **Phase 3 — Page & interaction layer complete** ✅ | Built `core/BasePage.ts` (abstract base: `page` + scoped logger + `path`; `goto`/`waitUntilReady`/`title`/`url`; protected logged `click`/`fill`/`readText`), `helpers/actions.ts` (`clickElement`/`fillField`/`getText`/`isVisible` — TRACE logging + context-rich errors, no reinvented waiting), `helpers/wait.ts` (`waitForCondition`/`waitForResult` with backoff), `common/time.ts` (`sleep`), and `POLLING` constants. Features done: #6, #7, #9. Verified via temp spec (4/4 passed): actions drive the DOM, polling resolves + times out correctly, BasePage constructs. `tsc` clean. |
+| 2026-07-22 | Reference examples added | Added `examples/pages/LoginPage.example.ts` + `DashboardPage.example.ts` (page-model patterns), `examples/tests/login.spec.example.ts` (page-model-driven tests, web-first assertions, tags), `examples/tests/api-polling.spec.example.ts` (standalone `waitForResult`), and `examples/README.md` (style guide). Type-checked by `tsc`; excluded from the runner (only `tests/` runs). |
 
 ---
 
@@ -150,6 +152,12 @@ features are wired to the central settings module and default **off**.
   supported by naming state files per role. Verified the full setup→reuse pipeline works. Note:
   Playwright browser binaries had to be installed (`npx playwright install`) — this belongs in
   the README setup steps (Phase 10). On track.
+- **2026-07-22** — **Phase 3 (page & interaction layer) built and verified.** `BasePage` gives
+  page models a consistent base (logger, navigation, logged interaction helpers); action helpers
+  add logging + clear errors without reinventing Playwright's auto-waiting; wait utilities cover
+  non-DOM/eventual-consistency polling. Introduced `common/` (reusable `sleep`) per the reuse
+  preference. All exercised by a temp spec and passing. On track — halfway through the feature
+  list (9 of 21 done).
 
 ---
 

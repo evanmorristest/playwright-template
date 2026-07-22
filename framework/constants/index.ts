@@ -67,6 +67,16 @@ export const DEFAULTS = {
  */
 export const LOG_LEVELS = ['ERROR', 'WARN', 'INFO', 'DEBUG', 'TRACE'] as const;
 
+/** Defaults for the wait/polling utilities (Feature #9), in milliseconds. */
+export const POLLING = {
+  /** Maximum time to keep polling before giving up. */
+  TIMEOUT: 10_000,
+  /** Base delay between polls. */
+  INTERVAL: 250,
+  /** Multiplier applied to the interval after each attempt (1 = fixed delay). */
+  BACKOFF: 1,
+} as const;
+
 /** Allowed values for Playwright's on-failure artifact capture modes. */
 export const TRACE_MODES = ['on', 'off', 'retain-on-failure', 'on-first-retry'] as const;
 export const SCREENSHOT_MODES = ['on', 'off', 'only-on-failure'] as const;

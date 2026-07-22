@@ -37,5 +37,19 @@ export { mask, registerSecret } from './logging/mask';
 export { authStatePath, credentialsFor, saveAuthState, DEFAULT_ROLE } from './auth/auth';
 export type { Credentials } from './auth/auth';
 
+// Page object base class (Feature #6).
+export { BasePage } from './core/BasePage';
+
+// Resilient action helpers (Feature #7).
+export { clickElement, fillField, getText, isVisible } from './helpers/actions';
+export type { ActionOptions } from './helpers/actions';
+
+// Wait / polling utilities (Feature #9).
+export { waitForCondition, waitForResult } from './helpers/wait';
+export type { PollOptions } from './helpers/wait';
+
+// Shared common utilities.
+export { sleep } from './common/time';
+
 // Shared types.
 export type { LogLevel, TraceMode, ScreenshotMode, VideoMode } from './constants';
