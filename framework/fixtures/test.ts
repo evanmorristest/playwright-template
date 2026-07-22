@@ -10,8 +10,10 @@
  * logger scoped to the test's title.
  */
 
-import { test as base, expect } from '@playwright/test';
+import { test as base } from '@playwright/test';
 import { getLogger, type Logger } from '../logging/logger';
+// The extended expect carries the framework's custom matchers (Feature #8).
+import { expect } from '../assertions/matchers';
 
 /** Fixtures this template adds on top of Playwright's built-ins. */
 export interface TemplateFixtures {
