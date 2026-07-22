@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-21 (Phase 1 core infrastructure complete)_
+_Last updated: 2026-07-22 (Phase 2 authentication reuse complete)_
 
 ---
 
@@ -63,7 +63,7 @@ features are wired to the central settings module and default **off**.
 
 ### Core infrastructure
 - ✅ 1. Central settings / feature-flags module _(backbone for all toggles)_ — `settings.ts`
-- ⬜ 2. Authentication state reuse (`storageState` via global setup; multi-role capable)
+- ✅ 2. Authentication state reuse (`auth/auth.ts` + conditional `setup` project; multi-role capable)
 - ✅ 3. Environment management (typed `.env` loader `env.ts` with fail-fast validation)
 - ✅ 4. Custom fixtures architecture (`fixtures/test.ts` — `log` fixture; grows each phase)
 - ✅ 5. Configurable logging (`logger.ts`; levels incl. TRACE for framework internals.
@@ -113,7 +113,7 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** Phase 1 complete ✅ — next up: Phase 2 (Auth reuse).
+**Current phase:** Phase 2 complete ✅ — next up: Phase 3 (Page & interaction layer).
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -124,6 +124,7 @@ features are wired to the central settings module and default **off**.
 | 2026-07-21 | **Phase 0 — Scaffold complete** ✅ | Created `package.json`, `tsconfig.json` (with `@framework` alias), base `playwright.config.ts`, committed `.env` (all keys + secrets warning header), `.gitignore` (ignores `.auth/`, keeps `.env`), `framework/index.ts` barrel, engineer folders (`pages/ tests/ features/ steps/ examples/`), and a scaffold smoke test. Verified: `npm install` OK, `tsc --noEmit` clean, `playwright test` passes 1/1. |
 | 2026-07-21 | **Phase 1 — Core infrastructure complete** ✅ | Built `constants/` (env keys, defaults, derived types — no magic values), `config/env.ts` (typed fail-fast env getters — only module reading process.env), `config/settings.ts` (single typed settings object), `logging/logger.ts` (level-based, incl. TRACE for framework internals), `logging/mask.ts` (secret/PII redaction), `fixtures/test.ts` (extended `test` + `log` fixture). Refactored `playwright.config.ts` to read from `settings`. Features done: #1, #3, #4, #5, #18. Verified: `tsc` clean; INFO run shows only user logs + TRACE hidden; `LOG_LEVEL=TRACE` override reveals framework logs (precedence works); masking redaction test passed. |
 | 2026-07-21 | tsconfig modernised | Fixed deprecated options flagged by editor (removed in TS 7.0): `moduleResolution "Node"` → `NodeNext` (+ `module: NodeNext`), removed deprecated `baseUrl` (paths now `./`-prefixed), added explicit `types: ["node"]` so `process` resolves in editors. Verified `tsc` clean + tests pass. |
+| 2026-07-22 | **Phase 2 — Authentication reuse complete** ✅ | Built `framework/auth/auth.ts` (plumbing: `authStatePath(role)`, `credentialsFor(role)`, `saveAuthState(page, role)` — role-capable). Wired `playwright.config.ts` to conditionally add a `setup` project + `dependencies` + `storageState` when `AUTH_REUSE_ENABLED=true` (main project `testIgnore`s `*.setup.ts`). App-specific login stays in engineer space: added `examples/auth.setup.example.ts` to copy into `tests/auth.setup.ts`. Feature done: #2. Verified: default (auth off) passes; with auth ON a temp setup ran first, saved `.auth/state.json`, and chromium reused it (2/2 passed). Installed Chromium via `npx playwright install chromium` (browsers weren't present). |
 
 ---
 
@@ -143,6 +144,12 @@ features are wired to the central settings module and default **off**.
   `TRACE` level (below `DEBUG`) so the framework's routine internal logs stay hidden unless
   explicitly enabled — engineers on `DEBUG` see only their own logs, while framework `WARN`/`ERROR`
   still always surface. On track.
+- **2026-07-22** — **Phase 2 (authentication reuse) built and verified.** Framework owns the
+  reuse plumbing (state paths, credentials, saving state, config wiring gated by the flag);
+  engineers own only the app-specific login steps via a copied `*.setup.ts`. Multi-role is
+  supported by naming state files per role. Verified the full setup→reuse pipeline works. Note:
+  Playwright browser binaries had to be installed (`npx playwright install`) — this belongs in
+  the README setup steps (Phase 10). On track.
 
 ---
 

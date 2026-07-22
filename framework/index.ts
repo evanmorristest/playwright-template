@@ -33,5 +33,9 @@ export { getLogger } from './logging/logger';
 export type { Logger } from './logging/logger';
 export { mask, registerSecret } from './logging/mask';
 
+// Authentication reuse (Feature #2).
+export { authStatePath, credentialsFor, saveAuthState, DEFAULT_ROLE } from './auth/auth';
+export type { Credentials } from './auth/auth';
+
 // Shared types.
 export type { LogLevel, TraceMode, ScreenshotMode, VideoMode } from './constants';

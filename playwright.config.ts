@@ -9,6 +9,11 @@
 
 import { defineConfig, devices } from '@playwright/test';
 import { settings } from './framework/config/settings';
+import { authStatePath } from './framework/auth/auth';
+
+// Auth reuse (Feature #2): when enabled, a 'setup' project runs first to log in
+// and save storageState, and the main project reuses it. Toggled from .env.
+const authReuse = settings.features.authReuse;
 
 export default defineConfig({
   // Engineers write their test specs here.
@@ -48,9 +53,20 @@ export default defineConfig({
   // Cross-browser projects. Firefox/WebKit are present but commented so the
   // base run stays fast; engineers enable what they need.
   projects: [
+    // Auth setup project — only present when AUTH_REUSE_ENABLED=true. It runs
+    // the engineer's *.setup.ts (login steps) before the main project.
+    ...(authReuse ? [{ name: 'setup', testMatch: /.*\.setup\.ts/ }] : []),
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        // Reuse the saved login state when auth reuse is on.
+        ...(authReuse ? { storageState: authStatePath() } : {}),
+      },
+      // Never run *.setup.ts as ordinary tests.
+      testIgnore: /.*\.setup\.ts/,
+      // Wait for the login setup to finish first.
+      ...(authReuse ? { dependencies: ['setup'] } : {}),
     },
     // { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
     // { name: 'webkit',  use: { ...devices['Desktop Safari'] } },
