@@ -3,17 +3,35 @@
  * -----------------------------------------------------------------------------
  * The single public entry point ("front door") of the framework engine.
  *
- * Engineers using this template should import everything they need from here:
+ * Engineers import everything they need from here:
  *
  *     import { test, expect } from '@framework';
  *
  * ...rather than reaching into framework internals with deep relative paths.
- * This keeps the engine a swappable black box: its internals can be refactored
+ * This keeps the engine a swappable black box: internals can be refactored
  * freely as long as this barrel keeps exporting the same public surface.
- *
- * NOTE (Phase 0 scaffold): for now this simply re-exports Playwright's own
- * `test` and `expect`. In Phase 1 these are replaced by the framework's own
- * extended `test`/`expect` (custom fixtures, logging, diagnostics, etc.).
  */
 
-export { test, expect } from '@playwright/test';
+// The extended test/expect (custom fixtures wired in) — the primary imports.
+export { test, expect } from './fixtures/test';
+export type { TemplateFixtures } from './fixtures/test';
+
+// Typed settings + feature flags, resolved from the committed .env.
+export { settings } from './config/settings';
+export type {
+  Settings,
+  FeatureFlags,
+  EnvironmentSettings,
+  LoggingSettings,
+  TimeoutSettings,
+  ExecutionSettings,
+  AuthSettings,
+} from './config/settings';
+
+// Logging (Feature #5) and secret masking (Feature #18).
+export { getLogger } from './logging/logger';
+export type { Logger } from './logging/logger';
+export { mask, registerSecret } from './logging/mask';
+
+// Shared types.
+export type { LogLevel, TraceMode, ScreenshotMode, VideoMode } from './constants';

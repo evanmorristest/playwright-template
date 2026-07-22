@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-21 (Phase 0 scaffold complete)_
+_Last updated: 2026-07-21 (Phase 1 core infrastructure complete)_
 
 ---
 
@@ -62,11 +62,12 @@ Legend: ⬜ Not started · 🟡 In progress · ✅ Complete · ⏸️ Deferred/o
 features are wired to the central settings module and default **off**.
 
 ### Core infrastructure
-- ⬜ 1. Central settings / feature-flags module _(backbone for all toggles)_
+- ✅ 1. Central settings / feature-flags module _(backbone for all toggles)_ — `settings.ts`
 - ⬜ 2. Authentication state reuse (`storageState` via global setup; multi-role capable)
-- ⬜ 3. Environment management (typed, validated `.env` per environment)
-- ⬜ 4. Custom fixtures architecture (extend `test` with pages, API clients, data)
-- ⬜ 5. Configurable logging (levels via env var, step logging, attached to reports)
+- ✅ 3. Environment management (typed `.env` loader `env.ts` with fail-fast validation)
+- ✅ 4. Custom fixtures architecture (`fixtures/test.ts` — `log` fixture; grows each phase)
+- ✅ 5. Configurable logging (`logger.ts`; levels incl. TRACE for framework internals.
+  _Report/step attachment added in Phase 5._)
 
 ### Page & interaction layer
 - ⬜ 6. Page Object Model base class (`BasePage` with common helpers)
@@ -87,7 +88,7 @@ features are wired to the central settings module and default **off**.
 ### Reliability & data
 - ⬜ 16. Retry & flake handling (configurable retries + flaky handling)
 - ⬜ 17. Test data cleanup registry (auto-teardown of data created during tests)
-- ⬜ 18. Secret masking (redact secrets & PII from logs, reports, traces)
+- ✅ 18. Secret masking (`mask.ts`; redacts from logs now. _Report/trace redaction in Phase 5._)
 
 ### Quality gates (toggleable)
 - ⬜ 19. Accessibility & visual testing _(toggleable, off by default — axe-core + snapshots)_
@@ -112,7 +113,7 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** Phase 0 complete ✅ — next up: Phase 1 (Core infrastructure).
+**Current phase:** Phase 1 complete ✅ — next up: Phase 2 (Auth reuse).
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -121,6 +122,7 @@ features are wired to the central settings module and default **off**.
 | 2026-07-21 | Feature set finalised (21) | TypeScript confirmed. Allure wired up but toggled off. Test management integration deferred to future work. Logging + linting/formatting pulled back in. |
 | 2026-07-21 | Config approach decided | Single committed `.env` file holds ALL settings + feature flags (Option B). Secret hygiene is the engineer's responsibility; warning header to be included. |
 | 2026-07-21 | **Phase 0 — Scaffold complete** ✅ | Created `package.json`, `tsconfig.json` (with `@framework` alias), base `playwright.config.ts`, committed `.env` (all keys + secrets warning header), `.gitignore` (ignores `.auth/`, keeps `.env`), `framework/index.ts` barrel, engineer folders (`pages/ tests/ features/ steps/ examples/`), and a scaffold smoke test. Verified: `npm install` OK, `tsc --noEmit` clean, `playwright test` passes 1/1. |
+| 2026-07-21 | **Phase 1 — Core infrastructure complete** ✅ | Built `constants/` (env keys, defaults, derived types — no magic values), `config/env.ts` (typed fail-fast env getters — only module reading process.env), `config/settings.ts` (single typed settings object), `logging/logger.ts` (level-based, incl. TRACE for framework internals), `logging/mask.ts` (secret/PII redaction), `fixtures/test.ts` (extended `test` + `log` fixture). Refactored `playwright.config.ts` to read from `settings`. Features done: #1, #3, #4, #5, #18. Verified: `tsc` clean; INFO run shows only user logs + TRACE hidden; `LOG_LEVEL=TRACE` override reveals framework logs (precedence works); masking redaction test passed. |
 
 ---
 
@@ -134,6 +136,12 @@ features are wired to the central settings module and default **off**.
   **Phase 0 (scaffold) built and verified**. The toolchain runs, the `@framework` alias resolves,
   and a smoke test passes. Foundation is solid and ready for Phase 1 (settings module → env →
   logging + secret masking → custom fixtures). Going well and on track.
+- **2026-07-21** — **Phase 1 (core infrastructure) built and verified.** The settings backbone,
+  typed env loader, level-based logger, secret masking, and extended `test` fixture are all in
+  place and the config now reads solely from `settings`. Design decision this phase: added a
+  `TRACE` level (below `DEBUG`) so the framework's routine internal logs stay hidden unless
+  explicitly enabled — engineers on `DEBUG` see only their own logs, while framework `WARN`/`ERROR`
+  still always surface. On track.
 
 ---
 
