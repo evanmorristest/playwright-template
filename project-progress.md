@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-22 (Phase 6 reliability & data complete)_
+_Last updated: 2026-07-22 (self-tests moved into framework/tests/)_
 
 ---
 
@@ -129,8 +129,9 @@ features are wired to the central settings module and default **off**.
 | 2026-07-22 | Reference examples added | Added `examples/pages/LoginPage.example.ts` + `DashboardPage.example.ts` (page-model patterns), `examples/tests/login.spec.example.ts` (page-model-driven tests, web-first assertions, tags), `examples/tests/api-polling.spec.example.ts` (standalone `waitForResult`), and `examples/README.md` (style guide). Type-checked by `tsc`; excluded from the runner (only `tests/` runs). |
 | 2026-07-22 | **Phase 4 — Custom expect matchers complete** ✅ | Built `assertions/matchers.ts` via `expect.extend` with `toBeWithinRange`/`toBeValidEmail`/`toBeValidUrl`/`toBeOneOf`, plus `PlaywrightTest.Matchers` global augmentation for full typing/auto-complete. Wired the extended `expect` through `fixtures/test.ts` so `@framework`'s `expect` carries them. Added `examples/tests/custom-matchers.spec.example.ts`. Feature done: #8. Verified (temp spec, 2/2): matchers pass, negate with `.not`, and emit helpful failure messages; `tsc` clean. |
 | 2026-07-22 | **Phase 5 — Reporting & diagnostics complete** ✅ | Built `reporting/reporters.ts` (HTML always; Allure when `ALLURE_ENABLED=true`), `reporting/diagnostics.ts` (collects console+network; on failure attaches `console.log`/`network.log`/`page-state.txt`/`page-source.html`, all masked), `reporting/webVitals.ts` (native Performance API metrics attached as `web-vitals.json`). Overrode the `page` fixture (only engages for page tests — API tests don't launch a browser). Added `allure-playwright` dep + `wip`/`allure:*` npm scripts. Features done: #11–#15; #18 extended to reports. Verified (JSON reporter): all attachments present on failure; screenshot/video auto-attach; Allure toggles on/off; **masking of a page-logged secret confirmed by decoding the attachment** (`***REDACTED***`, raw secret absent). `tsc` clean. |
-| 2026-07-22 | **Framework self-tests added** ✅ | Added isolated engine regression suite in `framework-tests/` with its own `playwright.framework.config.ts` (run via `npm run test:framework`; NOT run by `npm test`). Covers mask, matchers, wait, env/settings, auth paths, diagnostics (via fake TestInfo — asserts masked attachments + none-on-pass), and web-vitals metric shape. 16/16 pass; isolation verified (`npm test` sees only `tests/`). This also closes the earlier gaps: diagnostics attachment + masking now regression-tested, and web-vitals content asserted. |
+| 2026-07-22 | **Framework self-tests added** ✅ | Added isolated engine regression suite (in `framework/tests/`; originally `framework-tests/`, moved 2026-07-22) with its own `playwright.framework.config.ts` (run via `npm run test:framework`; NOT run by `npm test`). Covers mask, matchers, wait, env/settings, auth paths, diagnostics (via fake TestInfo — asserts masked attachments + none-on-pass), and web-vitals metric shape. 16/16 pass; isolation verified (`npm test` sees only `tests/`). This also closes the earlier gaps: diagnostics attachment + masking now regression-tested, and web-vitals content asserted. |
 | 2026-07-22 | **Phase 6 — Reliability & data complete** ✅ | #16: retries already configurable via `RETRIES`; added `reporting/flakyReporter.ts` (end-of-run summary of tests that passed only on retry) to the reporter list. #17: `data/cleanupRegistry.ts` (`register`/`runAll` — LIFO, error-tolerant) + a `cleanup` fixture that auto-runs teardowns after each test, gated by `DATA_CLEANUP_ENABLED`. Added 2 self-tests (18/18 green). Verified flaky reporter with a `testInfo.retry`-based flaky test (reported correctly); **incidentally confirmed trace-on-first-retry attaches** (earlier gap closed). `tsc` clean. |
+| 2026-07-22 | Self-tests relocated | Moved `framework-tests/` → `framework/tests/` (via `git mv`) to reduce root folders; updated `playwright.framework.config.ts` `testDir` and removed the now-redundant tsconfig include. Verified: `tsc` clean, 18/18 self-tests pass, `npm test` still sees only `tests/`. |
 
 ---
 
@@ -172,7 +173,7 @@ features are wired to the central settings module and default **off**.
   API over a `web-vitals` dependency. Overriding the `page` fixture keeps API-only tests
   browser-free. Verified attachments and secret redaction by decoding the JSON report. 15 of 21
   features done — reporting is a big usability win for engineers debugging failures. On track.
-- **2026-07-22** — **Added framework self-tests** in an isolated `framework-tests/` folder with its
+- **2026-07-22** — **Added framework self-tests** in an isolated folder (`framework/tests/`) with its
   own config, run only via `npm run test:framework` (kept out of engineers' `tests/`). 16 tests
   green. These lock in Phase 5 behaviour (diagnostics + masking) and other engine pieces against
   regression as we keep building. Convention going forward: add a self-test when changing the engine.

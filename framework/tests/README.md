@@ -9,5 +9,5 @@ npm run test:framework
 ```
 
 They use their own config (`playwright.framework.config.ts`, `testDir:
-./framework-tests`), so `npm test` never picks them up. Add a self-test here
+./framework/tests`), so `npm test` never picks them up. Add a self-test here
 whenever you change or extend the engine.
