@@ -1,5 +1,5 @@
 /**
- * Self-test: quality gates (Feature #19) — accessibility + visual.
+ * Self-test: quality gates — accessibility + visual.
  * Toggles the feature flags at runtime to exercise both on/off paths without
  * depending on .env. Each test restores the original flag afterwards.
  */

@@ -67,7 +67,7 @@ export const DEFAULTS = {
  */
 export const LOG_LEVELS = ['ERROR', 'WARN', 'INFO', 'DEBUG', 'TRACE'] as const;
 
-/** Defaults for the wait/polling utilities (Feature #9), in milliseconds. */
+/** Defaults for the wait/polling utilities, in milliseconds. */
 export const POLLING = {
   /** Maximum time to keep polling before giving up. */
   TIMEOUT: 10_000,

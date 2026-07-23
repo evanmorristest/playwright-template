@@ -1,7 +1,7 @@
 /**
  * framework/helpers/wait.ts
  * -----------------------------------------------------------------------------
- * General-purpose wait/polling utilities (Feature #9). Playwright's built-in
+ * General-purpose wait/polling utilities. Playwright's built-in
  * auto-waiting covers the DOM; these cover everything else — API/eventual
  * consistency, background jobs, or any custom condition — by polling until the
  * condition holds or a timeout is hit, with an optional backoff.

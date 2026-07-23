@@ -1,10 +1,10 @@
 /**
  * framework/reporting/diagnostics.ts
  * -----------------------------------------------------------------------------
- * On-failure diagnostics (Features #12 & #13). While a test runs this collects
+ * On-failure diagnostics. While a test runs this collects
  * the page's console output and network activity; if the test fails it attaches
  * them to the report along with the page state and full page source (HTML).
- * All attached text is masked (Feature #18) so secrets don't leak into reports.
+ * All attached text is masked so secrets don't leak into reports.
  *
  * Wired via the `page` fixture override in fixtures/test.ts, so it only engages
  * for tests that actually use a browser page. Gated by FAILURE_DIAGNOSTICS_ENABLED.

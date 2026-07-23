@@ -1,15 +1,15 @@
 /**
  * framework/logging/logger.ts
  * -----------------------------------------------------------------------------
- * A lightweight, level-based logger (Feature #5). No external dependency — just
+ * A lightweight, level-based logger. No external dependency — just
  * a thin, typed wrapper over console that:
  *   • honours the LOG_LEVEL from settings (ERROR > WARN > INFO > DEBUG > TRACE),
- *   • masks secrets/PII on the way out (Feature #18),
+ *   • masks secrets/PII on the way out,
  *   • supports a scope label (e.g. the test title or a framework module name).
  *
  * Convention: framework routine internal logs use trace() so they stay hidden
  * unless LOG_LEVEL=TRACE; genuine framework problems still use warn()/error()
- * so they always surface. See project-progress.md Section 6 / memory.
+ * so they always surface. See framework/CLAUDE.md for this convention.
  */
 
 import { settings } from '../config/settings';

@@ -28,38 +28,38 @@ export type {
   AuthSettings,
 } from './config/settings';
 
-// Logging (Feature #5) and secret masking (Feature #18).
+// Logging and secret masking.
 export { getLogger } from './logging/logger';
 export type { Logger } from './logging/logger';
 export { mask, registerSecret } from './logging/mask';
 
-// Authentication reuse (Feature #2).
+// Authentication reuse.
 export { authStatePath, credentialsFor, saveAuthState, DEFAULT_ROLE } from './auth/auth';
 export type { Credentials } from './auth/auth';
 
-// Page object base class (Feature #6).
+// Page object base class.
 export { BasePage } from './core/BasePage';
 
-// Resilient action helpers (Feature #7).
+// Resilient action helpers.
 export { clickElement, fillField, getText, isVisible } from './helpers/actions';
 export type { ActionOptions } from './helpers/actions';
 
-// Wait / polling utilities (Feature #9).
+// Wait / polling utilities.
 export { waitForCondition, waitForResult } from './helpers/wait';
 export type { PollOptions } from './helpers/wait';
 
 // Shared common utilities.
 export { sleep } from './common/time';
 
-// Performance / web-vitals capture (Feature #15) — for manual use if wanted.
+// Performance / web-vitals capture — for manual use if wanted.
 export { getPerformanceMetrics } from './reporting/webVitals';
 export type { PerformanceMetrics } from './reporting/webVitals';
 
-// Test-data cleanup registry (Feature #17).
+// Test-data cleanup registry.
 export { CleanupRegistry } from './data/cleanupRegistry';
 export type { CleanupTask } from './data/cleanupRegistry';
 
-// Quality gates (Feature #19, toggleable) — accessibility + visual.
+// Quality gates (toggleable) — accessibility + visual.
 export { checkAccessibility } from './quality/a11y';
 export type { A11yOptions } from './quality/a11y';
 export { checkVisual } from './quality/visual';

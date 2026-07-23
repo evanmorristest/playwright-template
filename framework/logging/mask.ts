@@ -2,7 +2,7 @@
  * framework/logging/mask.ts
  * -----------------------------------------------------------------------------
  * Redacts secrets and PII from strings before they reach logs, reports, or
- * traces (Feature #18). Gated by the SECRET_MASKING_ENABLED flag. Works two
+ * traces. Gated by the SECRET_MASKING_ENABLED flag. Works two
  * ways: explicitly registered secret values, plus regex patterns for common
  * secret shapes (bearer tokens, password/token fields).
  */

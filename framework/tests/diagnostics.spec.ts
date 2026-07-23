@@ -1,6 +1,6 @@
 /**
- * Self-test: on-failure diagnostics (Features #12, #13) and masking into
- * report attachments (Feature #18).
+ * Self-test: on-failure diagnostics and masking into
+ * report attachments.
  *
  * Uses Playwright's base `test` (not the framework `test`) so the page-fixture
  * override doesn't run — we drive collectDiagnostics() directly and capture its

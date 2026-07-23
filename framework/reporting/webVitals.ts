@@ -1,7 +1,7 @@
 /**
  * framework/reporting/webVitals.ts
  * -----------------------------------------------------------------------------
- * Performance / Core Web Vitals capture (Feature #15). Reads page-load timings
+ * Performance / Core Web Vitals capture. Reads page-load timings
  * from the browser's native Performance API — no extra dependency — and attaches
  * them to the report. Gated by WEB_VITALS_ENABLED (off by default); wired via the
  * `page` fixture override in fixtures/test.ts so it runs for page-based tests.

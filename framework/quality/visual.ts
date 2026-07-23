@@ -1,7 +1,7 @@
 /**
  * framework/quality/visual.ts
  * -----------------------------------------------------------------------------
- * Visual regression checks (Feature #19, toggleable) using Playwright's built-in
+ * Visual regression checks (toggleable) using Playwright's built-in
  * screenshot comparison — no extra dependency. Call checkVisual(target, name)
  * in a test; the first run creates the baseline, later runs compare against it.
  *

@@ -1,7 +1,7 @@
 /**
  * framework/core/BasePage.ts
  * -----------------------------------------------------------------------------
- * Base class every page model extends (Feature #6). It holds the Playwright
+ * Base class every page model extends. It holds the Playwright
  * `page`, a logger scoped to the concrete page's name, and common page-lifecycle
  * helpers, plus thin logged interaction helpers so page models stay consistent.
  *

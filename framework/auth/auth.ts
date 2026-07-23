@@ -1,7 +1,7 @@
 /**
  * framework/auth/auth.ts
  * -----------------------------------------------------------------------------
- * Authentication-reuse plumbing (Feature #2). Playwright can log in once, save
+ * Authentication-reuse plumbing. Playwright can log in once, save
  * the browser's storage state (cookies + localStorage) to a file, and reuse it
  * for every test — so tests don't repeat the login flow.
  *

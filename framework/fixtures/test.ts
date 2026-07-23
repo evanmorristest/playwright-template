@@ -6,9 +6,9 @@
  * every test gets the engine's capabilities injected automatically.
  *
  * Fixtures provided:
- *   • log  — a per-test logger scoped to the test title (Feature #5)
- *   • page — overridden to collect on-failure diagnostics (Features #12/#13) and
- *            capture web vitals (Feature #15). The override only runs for tests
+ *   • log  — a per-test logger scoped to the test title
+ *   • page — overridden to collect on-failure diagnostics and
+ *            capture web vitals. The override only runs for tests
  *            that use `page`, so API-only tests never launch a browser.
  */
 
@@ -18,14 +18,14 @@ import { getLogger, type Logger } from '../logging/logger';
 import { collectDiagnostics } from '../reporting/diagnostics';
 import { attachWebVitals } from '../reporting/webVitals';
 import { CleanupRegistry } from '../data/cleanupRegistry';
-// The extended expect carries the framework's custom matchers (Feature #8).
+// The extended expect carries the framework's custom matchers.
 import { expect } from '../assertions/matchers';
 
 /** Fixtures this template adds on top of Playwright's built-ins. */
 export interface TemplateFixtures {
   /** A logger scoped to the current test's title. */
   log: Logger;
-  /** Registry for test-data teardown; auto-run after the test (Feature #17). */
+  /** Registry for test-data teardown; auto-run after the test. */
   cleanup: CleanupRegistry;
 }
 

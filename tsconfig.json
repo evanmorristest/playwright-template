@@ -21,7 +21,7 @@
     "paths": {
       // Single public entry point to the framework engine.
       "@framework": ["./framework/index.ts"],
-      // BDD step-definition helpers (Feature #10) — kept off the main barrel.
+      // BDD step-definition helpers — kept off the main barrel.
       "@framework/bdd": ["./framework/bdd/index.ts"],
       // Direct access to internals when genuinely needed (rare for engineers).
       "@framework/*": ["./framework/*"]

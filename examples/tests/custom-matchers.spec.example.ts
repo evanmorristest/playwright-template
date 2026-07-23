@@ -1,5 +1,5 @@
 /**
- * EXAMPLE test — custom expect matchers (Feature #8)
+ * EXAMPLE test — custom expect matchers
  * -----------------------------------------------------------------------------
  * The `expect` imported from '@framework' carries the framework's custom
  * matchers in addition to all of Playwright's built-ins. They're fully typed,

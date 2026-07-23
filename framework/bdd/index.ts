@@ -1,7 +1,7 @@
 /**
  * framework/bdd/index.ts
  * -----------------------------------------------------------------------------
- * BDD / Gherkin layer (Feature #10, toggleable via BDD_ENABLED). Exposes the
+ * BDD / Gherkin layer (toggleable via BDD_ENABLED). Exposes the
  * step-definition helpers (Given/When/Then/…) bound to the framework's extended
  * `test`, so steps get the same fixtures as normal tests (log, cleanup, the
  * diagnostics page override). Powered by playwright-bdd.

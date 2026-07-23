@@ -13,11 +13,11 @@ import { settings } from './framework/config/settings';
 import { authStatePath } from './framework/auth/auth';
 import { reporters } from './framework/reporting/reporters';
 
-// Auth reuse (Feature #2): when enabled, a 'setup' project runs first to log in
+// Auth reuse: when enabled, a 'setup' project runs first to log in
 // and save storageState, and the main project reuses it. Toggled from .env.
 const authReuse = settings.features.authReuse;
 
-// BDD (Feature #10): when enabled, generate tests from Gherkin features/steps
+// BDD: when enabled, generate tests from Gherkin features/steps
 // and expose them as a 'bdd' project. defineBddConfig is only called when on.
 const bddProjects: Project[] = settings.features.bdd
   ? [
@@ -41,7 +41,7 @@ export default defineConfig({
   // Fail the build on CI if someone accidentally left test.only in the source.
   forbidOnly: !!process.env.CI,
 
-  // Retry behaviour (Feature #16).
+  // Retry behaviour.
   retries: settings.execution.retries,
 
   // Parallel workers (undefined = let Playwright decide from CPU cores).
@@ -54,7 +54,7 @@ export default defineConfig({
     timeout: settings.timeouts.expect,
   },
 
-  // Reporting (Feature #11) — HTML always on; Allure added when ALLURE_ENABLED=true.
+  // Reporting — HTML always on; Allure added when ALLURE_ENABLED=true.
   reporter: reporters(),
 
   use: {
@@ -63,7 +63,7 @@ export default defineConfig({
     actionTimeout: settings.timeouts.action,
     navigationTimeout: settings.timeouts.navigation,
 
-    // On-failure artifacts (Features #11/#12) — refined in Phase 5.
+    // On-failure artifacts.
     trace: settings.execution.trace,
     screenshot: settings.execution.screenshot,
     video: settings.execution.video,

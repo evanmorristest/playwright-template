@@ -1,7 +1,7 @@
 /**
  * framework/reporting/flakyReporter.ts
  * -----------------------------------------------------------------------------
- * Flake visibility (part of Feature #16). Playwright already retries failed
+ * Flake visibility. Playwright already retries failed
  * tests and marks ones that only passed on retry as "flaky"; this reporter
  * surfaces them in a concise end-of-run summary so flakiness isn't missed.
  *

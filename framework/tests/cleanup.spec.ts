@@ -1,5 +1,5 @@
 /**
- * Self-test: test-data cleanup registry (Feature #17).
+ * Self-test: test-data cleanup registry.
  */
 
 import { test } from '@playwright/test';

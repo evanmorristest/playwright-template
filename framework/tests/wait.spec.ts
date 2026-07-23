@@ -1,5 +1,5 @@
 /**
- * Self-test: wait/polling utilities (Feature #9).
+ * Self-test: wait/polling utilities.
  */
 
 import { test } from '@playwright/test';

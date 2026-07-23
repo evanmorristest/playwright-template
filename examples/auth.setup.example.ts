@@ -1,5 +1,5 @@
 /**
- * EXAMPLE — authentication setup (Feature #2)
+ * EXAMPLE — authentication setup
  * -----------------------------------------------------------------------------
  * Copy this file to  tests/auth.setup.ts  and replace the login steps with your
  * application's real ones. It only runs when AUTH_REUSE_ENABLED=true (the config

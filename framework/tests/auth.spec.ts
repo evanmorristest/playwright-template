@@ -1,5 +1,5 @@
 /**
- * Self-test: auth-reuse path/credential plumbing (Feature #2).
+ * Self-test: auth-reuse path/credential plumbing.
  */
 
 import { test } from '@playwright/test';

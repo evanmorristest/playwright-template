@@ -1,5 +1,5 @@
 /**
- * EXAMPLE test — quality gates (Feature #19)
+ * EXAMPLE test — quality gates
  * -----------------------------------------------------------------------------
  * Accessibility and visual checks are toggleable and OFF by default. Leave these
  * calls in your tests; they no-op until you enable them in .env:

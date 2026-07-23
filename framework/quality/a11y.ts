@@ -1,7 +1,7 @@
 /**
  * framework/quality/a11y.ts
  * -----------------------------------------------------------------------------
- * Accessibility checks via axe-core (Feature #19, toggleable). Call
+ * Accessibility checks via axe-core (toggleable). Call
  * checkAccessibility(page) in a test; it runs an axe scan, attaches any
  * violations to the report, and fails the test if there are any.
  *

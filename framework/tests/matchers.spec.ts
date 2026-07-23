@@ -1,5 +1,5 @@
 /**
- * Self-test: custom expect matchers (Feature #8).
+ * Self-test: custom expect matchers.
  */
 
 import { test } from '@playwright/test';

@@ -1,5 +1,5 @@
 /**
- * Self-test: performance / web-vitals capture (Feature #15).
+ * Self-test: performance / web-vitals capture.
  */
 
 import { test } from '@playwright/test';

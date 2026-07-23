@@ -1,5 +1,5 @@
 /**
- * EXAMPLE step definitions (Feature #10 — BDD)
+ * EXAMPLE step definitions (BDD)
  * -----------------------------------------------------------------------------
  * Implements examples/features/login.feature. Copy to bdd/steps/login.steps.ts
  * (drop ".example"), enable BDD_ENABLED=true, then run `npm run test:bdd`.

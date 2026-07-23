@@ -1,5 +1,5 @@
 /**
- * Self-test: secret masking (Feature #18).
+ * Self-test: secret masking.
  */
 
 import { test } from '@playwright/test';

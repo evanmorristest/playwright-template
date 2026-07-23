@@ -1,7 +1,7 @@
 /**
  * framework/data/cleanupRegistry.ts
  * -----------------------------------------------------------------------------
- * Test-data cleanup registry (Feature #17). Tests register teardown callbacks
+ * Test-data cleanup registry. Tests register teardown callbacks
  * for anything they create (API records, files, DB rows); the `cleanup` fixture
  * runs them automatically after the test in LIFO order, so state doesn't leak
  * between tests. Gated by DATA_CLEANUP_ENABLED.

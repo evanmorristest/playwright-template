@@ -1,7 +1,7 @@
 /**
  * framework/assertions/matchers.ts
  * -----------------------------------------------------------------------------
- * Custom expect matchers (Feature #8) that read cleanly in tests and centralise
+ * Custom expect matchers that read cleanly in tests and centralise
  * common checks. They extend Playwright's `expect`; the extended `expect` is what
  * engineers import from '@framework'. Add your own domain matchers here.
  *
