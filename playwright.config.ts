@@ -24,10 +24,10 @@ const bddProjects: Project[] = settings.features.bdd
       {
         name: 'bdd',
         testDir: defineBddConfig({
-          features: 'features/**/*.feature',
+          features: 'bdd/features/**/*.feature',
           // Engineer step files + the framework's bdd module (which exports the
           // merged `test` instance playwright-bdd binds steps to).
-          steps: ['steps/**/*.ts', 'framework/bdd/index.ts'],
+          steps: ['bdd/steps/**/*.ts', 'framework/bdd/index.ts'],
         }),
         use: { ...devices['Desktop Chrome'] },
       },

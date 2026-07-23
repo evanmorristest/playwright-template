@@ -31,7 +31,7 @@
     "framework",
     "pages",
     "tests",
-    "steps",
+    "bdd",
     "examples",
     "playwright.config.ts",
     "playwright.framework.config.ts"

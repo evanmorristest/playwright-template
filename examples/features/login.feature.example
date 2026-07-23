@@ -1,5 +1,5 @@
 # EXAMPLE Gherkin feature (Feature #10 — BDD).
-# Copy to features/login.feature (drop ".example") and enable BDD_ENABLED=true,
+# Copy to bdd/features/login.feature (drop ".example") and enable BDD_ENABLED=true,
 # then run:  npm run test:bdd
 #
 # The steps are implemented in examples/steps/login.steps.example.ts.

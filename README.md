@@ -71,7 +71,7 @@ That's it. Write your page models in `pages/`, your tests in `tests/`, and run `
 ├── .env                  ← ALL settings + feature flags (edit this)
 ├── pages/                ← YOUR page models
 ├── tests/                ← YOUR test specs
-├── features/  steps/     ← YOUR BDD files (only if BDD is enabled)
+├── bdd/                  ← YOUR BDD files (features/ + steps/, only if BDD is enabled)
 ├── examples/             ← reference implementations to copy (deletable)
 ├── framework/            ← the engine (you rarely need to open this)
 └── playwright.config.ts  ← reads everything from .env via the settings module
@@ -96,7 +96,7 @@ Key feature flags (all default `false` unless noted):
 | `A11Y_ENABLED` | Run axe accessibility checks (via `checkAccessibility`) |
 | `VISUAL_ENABLED` | Run visual snapshot comparisons (via `checkVisual`) |
 | `WEB_VITALS_ENABLED` | Capture page-load / web-vitals metrics |
-| `BDD_ENABLED` | Enable Gherkin/BDD tests from `features/` + `steps/` |
+| `BDD_ENABLED` | Enable Gherkin/BDD tests from `bdd/features/` + `bdd/steps/` |
 | `FAILURE_DIAGNOSTICS_ENABLED` | Attach console/network/page state on failure (default **true**) |
 | `DATA_CLEANUP_ENABLED` | Auto-run registered test-data teardown (default **true**) |
 | `SECRET_MASKING_ENABLED` | Redact secrets from logs/reports (default **true**) |

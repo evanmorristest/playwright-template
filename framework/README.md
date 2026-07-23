@@ -274,7 +274,7 @@ import { Given, When, Then } from '@framework/bdd';
 Given('I am on the login page', async ({ page }) => { /* … */ });
 ```
 
-Write `.feature` files in `features/` and steps in `steps/`; run with `npm run test:bdd`.
+Write `.feature` files in `bdd/features/` and steps in `bdd/steps/`; run with `npm run test:bdd`.
 See `examples/features` and `examples/steps`.
 
 ---

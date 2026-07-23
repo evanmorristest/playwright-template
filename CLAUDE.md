@@ -11,7 +11,7 @@ A Playwright (TypeScript) automation project built on a reusable framework. The 
 
 - `pages/` — page models
 - `tests/` — test specs
-- `features/` + `steps/` — BDD files (only when `BDD_ENABLED=true`)
+- `bdd/features/` + `bdd/steps/` — BDD files (only when `BDD_ENABLED=true`)
 - `.env` — all configuration and feature flags
 
 **Do not modify anything under `framework/`** when writing tests. If a change to the engine seems
