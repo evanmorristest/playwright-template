@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-22 (Phase 7 quality gates complete)_
+_Last updated: 2026-07-22 (Phase 8 BDD / Gherkin complete)_
 
 ---
 
@@ -76,7 +76,7 @@ features are wired to the central settings module and default **off**.
 ### Assertions & test authoring
 - ✅ 8. Custom `expect` matchers (`assertions/matchers.ts` — typed, extends `@framework` expect)
 - ✅ 9. Wait / polling utilities (`helpers/wait.ts` — `waitForCondition`/`waitForResult` with backoff)
-- ⬜ 10. BDD / Gherkin layer _(toggleable, off by default — `playwright-bdd`)_
+- ✅ 10. BDD / Gherkin layer (`framework/bdd/` + conditional `bdd` project; `playwright-bdd`, toggleable)
 
 ### Reporting & diagnostics
 - ✅ 11. Rich reporting (`reporting/reporters.ts` — HTML always on; Allure added when `ALLURE_ENABLED=true`)
@@ -113,7 +113,7 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** Phase 7 complete ✅ — next up: Phase 8 (BDD / Gherkin, toggleable).
+**Current phase:** Phase 8 complete ✅ — next up: Phase 9 (Tooling — ESLint + Prettier + Husky).
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -133,6 +133,7 @@ features are wired to the central settings module and default **off**.
 | 2026-07-22 | **Phase 6 — Reliability & data complete** ✅ | #16: retries already configurable via `RETRIES`; added `reporting/flakyReporter.ts` (end-of-run summary of tests that passed only on retry) to the reporter list. #17: `data/cleanupRegistry.ts` (`register`/`runAll` — LIFO, error-tolerant) + a `cleanup` fixture that auto-runs teardowns after each test, gated by `DATA_CLEANUP_ENABLED`. Added 2 self-tests (18/18 green). Verified flaky reporter with a `testInfo.retry`-based flaky test (reported correctly); **incidentally confirmed trace-on-first-retry attaches** (earlier gap closed). `tsc` clean. |
 | 2026-07-22 | Self-tests relocated | Moved `framework-tests/` → `framework/tests/` (via `git mv`) to reduce root folders; updated `playwright.framework.config.ts` `testDir` and removed the now-redundant tsconfig include. Verified: `tsc` clean, 18/18 self-tests pass, `npm test` still sees only `tests/`. |
 | 2026-07-22 | **Phase 7 — Quality gates complete** ✅ | Built `quality/a11y.ts` (`checkAccessibility` via `@axe-core/playwright` — scans, attaches violations, fails on any) and `quality/visual.ts` (`checkVisual` via built-in `toHaveScreenshot`, no dep). Both **no-op when their flag is off** (`A11Y_ENABLED`/`VISUAL_ENABLED`), so calls can stay in tests and be toggled centrally. Added `@axe-core/playwright` dep, an example, and 3 self-tests (21/21 green — incl. flag-toggled enabled path proving axe fails on a real violation). No snapshot artifacts left behind. Feature done: #19. `tsc` clean. |
+| 2026-07-22 | **Phase 8 — BDD / Gherkin complete** ✅ | Built `framework/bdd/index.ts` (Given/When/Then/… bound to the framework's `test` via `mergeTests`, so steps get our fixtures; exports the merged `test` for playwright-bdd). Added a `@framework/bdd` tsconfig alias (keeps `playwright-bdd` off the main barrel). `playwright.config.ts` adds a `bdd` project (via `defineBddConfig`, features + steps globs) **only when `BDD_ENABLED=true`**. Installed `playwright-bdd@9`, added `bddgen`/`test:bdd` scripts, git-ignored `.features-gen/`, and added `examples/features` + `examples/steps`. Feature done: #10. Verified: a temp feature/steps generated + ran green with our `log` fixture; BDD absent by default (0 `bdd` occurrences); `tsc` clean; 21 self-tests still green. |
 
 ---
 
@@ -187,6 +188,11 @@ features are wired to the central settings module and default **off**.
   dormant until enabled via `.env` — the no-op-when-off design means engineers add them once and
   flip them on per environment/run without touching test code. 18 of 21 features done. Remaining:
   BDD (#10), linting (#20), docs (#21).
+- **2026-07-22** — **Phase 8 (BDD / Gherkin) built and verified.** Engineers who prefer Gherkin can
+  write `.feature` files + step defs (via `@framework/bdd`), and steps share the same fixtures as
+  normal tests thanks to `mergeTests`. Fully gated: no `playwright-bdd` in the main import path and
+  no `bdd` project unless `BDD_ENABLED=true`. Run with `npm run test:bdd`. 19 of 21 features done —
+  only tooling (#20) and docs (#21) remain. On track.
 
 ---
 

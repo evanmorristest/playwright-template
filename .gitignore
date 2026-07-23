@@ -11,6 +11,9 @@ node_modules/
 /allure-results/
 /allure-report/
 
+# Generated BDD test files (playwright-bdd)
+/.features-gen/
+
 # Saved auth state — can contain session tokens/cookies, must NOT be committed
 /.auth/
 

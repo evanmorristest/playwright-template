@@ -1,0 +1,15 @@
+# EXAMPLE Gherkin feature (Feature #10 — BDD).
+# Copy to features/login.feature (drop ".example") and enable BDD_ENABLED=true,
+# then run:  npm run test:bdd
+#
+# The steps are implemented in examples/steps/login.steps.example.ts.
+
+Feature: Login
+  As a user
+  I want to sign in
+  So that I can access my dashboard
+
+  Scenario: Successful login
+    Given I am on the login page
+    When I log in as "standard_user" with password "secret_sauce"
+    Then I see the dashboard

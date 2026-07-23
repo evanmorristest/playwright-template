@@ -16,6 +16,8 @@
     "regression": "playwright test --grep @regression",
     "wip": "playwright test --grep @wip",
     "test:framework": "playwright test -c playwright.framework.config.ts",
+    "bddgen": "bddgen",
+    "test:bdd": "bddgen && playwright test --project=bdd",
     "codegen": "playwright codegen",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",
@@ -27,6 +29,7 @@
     "@types/node": "^22.10.2",
     "allure-playwright": "^3.10.2",
     "dotenv": "^16.4.7",
+    "playwright-bdd": "^9.2.0",
     "typescript": "^5.7.2"
   }
 }

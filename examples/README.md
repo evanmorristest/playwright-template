@@ -13,7 +13,10 @@ are safe to delete once you're comfortable.
 | `pages/DashboardPage.example.ts` | Exposing locators for assertions vs. encapsulating flows as methods |
 | `tests/login.spec.example.ts` | Driving the app via page models, web-first assertions, tags, named test data |
 | `tests/api-polling.spec.example.ts` | Standalone `waitForResult` polling for API/eventual consistency |
+| `tests/custom-matchers.spec.example.ts` | Using the custom `expect` matchers |
+| `tests/quality-gates.spec.example.ts` | Accessibility + visual checks (toggleable) |
 | `auth.setup.example.ts` | Auth-reuse login setup (only when `AUTH_REUSE_ENABLED=true`) |
+| `features/login.feature.example` + `steps/login.steps.example.ts` | BDD/Gherkin (only when `BDD_ENABLED=true`; run `npm run test:bdd`) |
 
 ## Key conventions
 
