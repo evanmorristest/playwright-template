@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-22 (Phase 8 BDD / Gherkin complete)_
+_Last updated: 2026-07-23 (Phase 10 documentation complete — all planned features done)_
 
 ---
 
@@ -94,7 +94,9 @@ features are wired to the central settings module and default **off**.
 - ✅ 19. Accessibility & visual testing (`quality/a11y.ts` axe + `quality/visual.ts` snapshots; toggleable, no-op when off)
 
 ### Documentation
-- ⬜ 21. Template docs: `README.md`, `AGENTS.md`, `CLAUDE.md` in root
+- ✅ 21. Template docs: root `README.md` (clone-and-go template) + `framework/README.md` (feature
+  reference) + root `CLAUDE.md` (test authors) + `framework/CLAUDE.md` (engine maintainers).
+  _AGENTS.md not created — superseded by the two-CLAUDE split; can be added later if wanted._
 
 ### Considered but NOT selected (deferred / future work)
 - **Test management integration** (TestRail / Xray / Azure Test Plans) — _deferred to future work._
@@ -110,8 +112,7 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** 
-next up: **Documentation** (README / AGENTS.md / CLAUDE.md) — the final remaining feature.
+**Current phase:** Phase 10 complete ✅ — **all planned features done** (20 active; linting/#20 parked).
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -132,6 +133,8 @@ next up: **Documentation** (README / AGENTS.md / CLAUDE.md) — the final remain
 | 2026-07-22 | Self-tests relocated | Moved `framework-tests/` → `framework/tests/` (via `git mv`) to reduce root folders; updated `playwright.framework.config.ts` `testDir` and removed the now-redundant tsconfig include. Verified: `tsc` clean, 18/18 self-tests pass, `npm test` still sees only `tests/`. |
 | 2026-07-22 | **Phase 7 — Quality gates complete** ✅ | Built `quality/a11y.ts` (`checkAccessibility` via `@axe-core/playwright` — scans, attaches violations, fails on any) and `quality/visual.ts` (`checkVisual` via built-in `toHaveScreenshot`, no dep). Both **no-op when their flag is off** (`A11Y_ENABLED`/`VISUAL_ENABLED`), so calls can stay in tests and be toggled centrally. Added `@axe-core/playwright` dep, an example, and 3 self-tests (21/21 green — incl. flag-toggled enabled path proving axe fails on a real violation). No snapshot artifacts left behind. Feature done: #19. `tsc` clean. |
 | 2026-07-22 | **Phase 8 — BDD / Gherkin complete** ✅ | Built `framework/bdd/index.ts` (Given/When/Then/… bound to the framework's `test` via `mergeTests`, so steps get our fixtures; exports the merged `test` for playwright-bdd). Added a `@framework/bdd` tsconfig alias (keeps `playwright-bdd` off the main barrel). `playwright.config.ts` adds a `bdd` project (via `defineBddConfig`, features + steps globs) **only when `BDD_ENABLED=true`**. Installed `playwright-bdd@9`, added `bddgen`/`test:bdd` scripts, git-ignored `.features-gen/`, and added `examples/features` + `examples/steps`. Feature done: #10. Verified: a temp feature/steps generated + ran green with our `log` fixture; BDD absent by default (0 `bdd` occurrences); `tsc` clean; 21 self-tests still green. |
+| 2026-07-23 | **Phase 9 — Tooling PARKED** ⏸️ | ESLint + Prettier + Husky (#20) was built then removed at owner's request. Backed out all config files + `.husky/`, unset `core.hooksPath`, pruned the node_modules packages, and moved #20 to the deferred list (may return later). |
+| 2026-07-23 | **Phase 10 — Documentation complete** ✅ | Wrote `framework/README.md` (full per-feature reference + public API), rewrote root `README.md` as a clone-and-go template (quick start, rename steps, structure, `.env` flag table, running, reports), and added two `CLAUDE.md` files: root (test authors — golden rules, patterns) and `framework/` (engine maintainers — architecture rules + **two standing requirements: a self-test for every feature, and always use latest supported package versions**). Feature done: #21. |
 
 ---
 
@@ -191,6 +194,15 @@ next up: **Documentation** (README / AGENTS.md / CLAUDE.md) — the final remain
   normal tests thanks to `mergeTests`. Fully gated: no `playwright-bdd` in the main import path and
   no `bdd` project unless `BDD_ENABLED=true`. Run with `npm run test:bdd`. 19 of 21 features done —
   only tooling (#20) and docs (#21) remain. On track.
+- **2026-07-23** — **Tooling (#20) parked** at owner's request and fully backed out (config, hooks,
+  and node_modules packages removed) — may return later.
+- **2026-07-23** — **Phase 10 (documentation) complete — PROJECT COMPLETE.** Four docs written:
+  `framework/README.md` (feature reference), a clone-and-go root `README.md`, and two audience-split
+  `CLAUDE.md` files (test authors vs engine maintainers). The framework `CLAUDE.md` codifies the two
+  standing rules the owner asked for: every feature must have a self-test, and always use the latest
+  supported package versions. **All 20 active features are done** (linting #20 parked). The template
+  is ready to clone, rename, and use. Possible follow-ups: `AGENTS.md`, CI pipeline, or un-parking
+  linting.
 
 ---
 
