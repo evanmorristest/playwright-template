@@ -54,11 +54,11 @@ own application — primarily **page models** and **tests**.
 
 ---
 
-## 2. Feature List — CONFIRMED (21 features)
+## 2. Feature List — CONFIRMED (20 active; 1 parked)
 
 Legend: ⬜ Not started · 🟡 In progress · ✅ Complete · ⏸️ Deferred/optional
 
-**Stack:** TypeScript. The 21 features below are locked in for implementation. "Toggleable"
+**Stack:** TypeScript. The features below are locked in for implementation. "Toggleable"
 features are wired to the central settings module and default **off**.
 
 ### Core infrastructure
@@ -93,9 +93,6 @@ features are wired to the central settings module and default **off**.
 ### Quality gates (toggleable)
 - ✅ 19. Accessibility & visual testing (`quality/a11y.ts` axe + `quality/visual.ts` snapshots; toggleable, no-op when off)
 
-### Tooling
-- ⬜ 20. Linting & formatting (ESLint + Prettier + strict TS + Husky pre-commit)
-
 ### Documentation
 - ⬜ 21. Template docs: `README.md`, `AGENTS.md`, `CLAUDE.md` in root
 
@@ -113,7 +110,8 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** Phase 8 complete ✅ — next up: Phase 9 (Tooling — ESLint + Prettier + Husky).
+**Current phase:** 
+next up: **Documentation** (README / AGENTS.md / CLAUDE.md) — the final remaining feature.
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -238,8 +236,6 @@ playwright-template/
 ├── playwright.config.ts        🔒     Root config; reads values from the settings module
 ├── tsconfig.json               🔒     Includes the "@framework" path alias
 ├── package.json                🔒
-├── .eslintrc / .prettierrc     🔒     Linting & formatting (Feature #20)
-├── .husky/                     🔒     Pre-commit hooks (Feature #20)
 ├── README.md                   👤     How to use the template (Feature #21)
 ├── AGENTS.md                   👤     Guidance for AI agents (Feature #21)
 ├── CLAUDE.md                   👤     Guidance for Claude Code (Feature #21)
@@ -322,9 +318,8 @@ Each phase builds on the previous. We review after each phase before moving on.
 - **Phase 6 — Reliability & data:** retry/flake handling (#16) → test data cleanup registry (#17).
 - **Phase 7 — Quality gates (toggleable):** accessibility + visual (#19).
 - **Phase 8 — BDD (toggleable):** `playwright-bdd` wiring + example feature/steps (#10).
-- **Phase 9 — Tooling:** ESLint + Prettier + strict TS + Husky pre-commit (#20).
 - **Phase 10 — Documentation & examples:** README, AGENTS.md, CLAUDE.md, and one example
-  page model + test in `examples/` (#21).
+  page model + test in `examples/` (#21). _(Now the final remaining phase.)_
 
 ### 6.5 Dependencies (npm)
 
@@ -337,6 +332,4 @@ Each phase builds on the previous. We review after each phase before moving on.
 | Accessibility (toggleable) | `@axe-core/playwright` |
 | Visual testing | _built into Playwright (`toHaveScreenshot`) — no extra dep_ |
 | Web-vitals | `web-vitals` (or native Performance API — TBD at build) |
-| Linting/formatting | `eslint`, `@typescript-eslint/*`, `prettier`, `eslint-config-prettier` |
-| Pre-commit hooks | `husky`, `lint-staged` |
 | Logging, masking, matchers, waits, cleanup registry | _custom code — no dependency_ |
