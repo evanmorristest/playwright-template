@@ -1,6 +1,6 @@
 # Project Progress — Playwright Automation Framework Template
 
-_Last updated: 2026-07-22 (self-tests moved into framework/tests/)_
+_Last updated: 2026-07-22 (Phase 7 quality gates complete)_
 
 ---
 
@@ -91,7 +91,7 @@ features are wired to the central settings module and default **off**.
 - ✅ 18. Secret masking (`mask.ts`; redacts logs AND report attachments — verified end-to-end in Phase 5)
 
 ### Quality gates (toggleable)
-- ⬜ 19. Accessibility & visual testing _(toggleable, off by default — axe-core + snapshots)_
+- ✅ 19. Accessibility & visual testing (`quality/a11y.ts` axe + `quality/visual.ts` snapshots; toggleable, no-op when off)
 
 ### Tooling
 - ⬜ 20. Linting & formatting (ESLint + Prettier + strict TS + Husky pre-commit)
@@ -113,7 +113,7 @@ features are wired to the central settings module and default **off**.
 
 ## 3. Work Completed
 
-**Current phase:** Phase 6 complete ✅ — next up: Phase 7 (Quality gates — a11y + visual, toggleable).
+**Current phase:** Phase 7 complete ✅ — next up: Phase 8 (BDD / Gherkin, toggleable).
 
 | Date       | Item | Notes |
 |------------|------|-------|
@@ -132,6 +132,7 @@ features are wired to the central settings module and default **off**.
 | 2026-07-22 | **Framework self-tests added** ✅ | Added isolated engine regression suite (in `framework/tests/`; originally `framework-tests/`, moved 2026-07-22) with its own `playwright.framework.config.ts` (run via `npm run test:framework`; NOT run by `npm test`). Covers mask, matchers, wait, env/settings, auth paths, diagnostics (via fake TestInfo — asserts masked attachments + none-on-pass), and web-vitals metric shape. 16/16 pass; isolation verified (`npm test` sees only `tests/`). This also closes the earlier gaps: diagnostics attachment + masking now regression-tested, and web-vitals content asserted. |
 | 2026-07-22 | **Phase 6 — Reliability & data complete** ✅ | #16: retries already configurable via `RETRIES`; added `reporting/flakyReporter.ts` (end-of-run summary of tests that passed only on retry) to the reporter list. #17: `data/cleanupRegistry.ts` (`register`/`runAll` — LIFO, error-tolerant) + a `cleanup` fixture that auto-runs teardowns after each test, gated by `DATA_CLEANUP_ENABLED`. Added 2 self-tests (18/18 green). Verified flaky reporter with a `testInfo.retry`-based flaky test (reported correctly); **incidentally confirmed trace-on-first-retry attaches** (earlier gap closed). `tsc` clean. |
 | 2026-07-22 | Self-tests relocated | Moved `framework-tests/` → `framework/tests/` (via `git mv`) to reduce root folders; updated `playwright.framework.config.ts` `testDir` and removed the now-redundant tsconfig include. Verified: `tsc` clean, 18/18 self-tests pass, `npm test` still sees only `tests/`. |
+| 2026-07-22 | **Phase 7 — Quality gates complete** ✅ | Built `quality/a11y.ts` (`checkAccessibility` via `@axe-core/playwright` — scans, attaches violations, fails on any) and `quality/visual.ts` (`checkVisual` via built-in `toHaveScreenshot`, no dep). Both **no-op when their flag is off** (`A11Y_ENABLED`/`VISUAL_ENABLED`), so calls can stay in tests and be toggled centrally. Added `@axe-core/playwright` dep, an example, and 3 self-tests (21/21 green — incl. flag-toggled enabled path proving axe fails on a real violation). No snapshot artifacts left behind. Feature done: #19. `tsc` clean. |
 
 ---
 
@@ -181,6 +182,11 @@ features are wired to the central settings module and default **off**.
   a flaky reporter now makes retry-flakiness visible at end of run. The cleanup registry + fixture
   give tests a simple, safe way to tear down data they create (LIFO, failures tolerated), toggled
   off-able. 17 of 21 features done. Remaining: BDD (#10), a11y/visual (#19), linting (#20), docs (#21).
+- **2026-07-22** — **Phase 7 (quality gates) built and verified.** Accessibility (axe) and visual
+  (snapshot) checks are available as simple `checkAccessibility`/`checkVisual` calls that stay
+  dormant until enabled via `.env` — the no-op-when-off design means engineers add them once and
+  flip them on per environment/run without touching test code. 18 of 21 features done. Remaining:
+  BDD (#10), linting (#20), docs (#21).
 
 ---
 

@@ -59,5 +59,11 @@ export type { PerformanceMetrics } from './reporting/webVitals';
 export { CleanupRegistry } from './data/cleanupRegistry';
 export type { CleanupTask } from './data/cleanupRegistry';
 
+// Quality gates (Feature #19, toggleable) — accessibility + visual.
+export { checkAccessibility } from './quality/a11y';
+export type { A11yOptions } from './quality/a11y';
+export { checkVisual } from './quality/visual';
+export type { VisualOptions } from './quality/visual';
+
 // Shared types.
 export type { LogLevel, TraceMode, ScreenshotMode, VideoMode } from './constants';
