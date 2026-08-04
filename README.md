@@ -137,17 +137,34 @@ test('user can sign in @smoke', async ({ page }) => {
 
 | Command | Description |
 |---------|-------------|
-| `npm test` | Run all tests |
-| `npm run test:headed` | Run with a visible browser |
-| `npm run test:ui` | Open Playwright's interactive UI mode |
-| `npm run test:debug` | Run in debug mode |
-| `npm run smoke` / `regression` / `wip` | Run only tests tagged `@smoke` / `@regression` / `@wip` |
+| `npm test` | Run all tests on a PC browser (desktop Chromium) |
+| `npm run test android` | Run on Mobile Chrome, emulating an Android device (Pixel 5) |
+| `npm run test ios` | Run on Mobile Safari, emulating an iPhone (iPhone 14) |
+| `npm run test:headed` | Run with a visible browser (desktop Chromium) |
+| `npm run test:ui` | Open Playwright's interactive UI mode (pick any project/device there) |
+| `npm run test:debug` | Run in debug mode (desktop Chromium) |
+| `npm run smoke` / `regression` / `wip` | Run only tests tagged `@smoke` / `@regression` / `@wip` (desktop Chromium) |
 | `npm run report` | Open the last HTML report |
 | `npm run test:bdd` | Generate + run BDD tests (needs `BDD_ENABLED=true`) |
 | `npm run codegen` | Launch Playwright's test recorder |
 
 Reports are written to `playwright-report/` (open with `npm run report`). On failure you get a
 screenshot, video, trace, and attached diagnostics automatically.
+
+### Devices / mobile emulation
+
+`playwright.config.ts` defines three projects: `chromium` (desktop), `mobile-android` (Chrome on an
+emulated Pixel 5), and `mobile-ios` (Safari on an emulated iPhone 14). `npm test` picks the target
+device from a plain CLI word (handled by `scripts/run-tests.js`); anything else you type is passed
+straight through to Playwright, so flags still work, e.g.:
+
+```bash
+npm run test android -- --headed
+npm run test -- --grep @smoke
+```
+
+To run a suite against a specific device directly (bypassing the wrapper), use Playwright's own
+`--project` flag, e.g. `npx playwright test --grep @smoke --project=mobile-ios`.
 
 ---
 

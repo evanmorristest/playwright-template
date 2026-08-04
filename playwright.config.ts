@@ -34,6 +34,27 @@ const bddProjects: Project[] = settings.features.bdd
     ]
   : [];
 
+/**
+ * Build a browser project, wiring up the auth-reuse storage state and setup
+ * dependency the same way for every device. `chromium` is desktop Chrome;
+ * `mobile-android` and `mobile-ios` emulate a Pixel 5 (Mobile Chrome) and an
+ * iPhone 14 (Mobile Safari) via Playwright's built-in device descriptors.
+ */
+function browserProject(name: string, device: Project['use']): Project {
+  return {
+    name,
+    use: {
+      ...device,
+      // Reuse the saved login state when auth reuse is on.
+      ...(authReuse ? { storageState: authStatePath() } : {}),
+    },
+    // Never run *.setup.ts as ordinary tests.
+    testIgnore: /.*\.setup\.ts/,
+    // Wait for the login setup to finish first.
+    ...(authReuse ? { dependencies: ['setup'] } : {}),
+  };
+}
+
 export default defineConfig({
   // Engineers write their test specs here.
   testDir: './tests',
@@ -77,18 +98,12 @@ export default defineConfig({
     // Auth setup project — only present when AUTH_REUSE_ENABLED=true. It runs
     // the engineer's *.setup.ts (login steps) before the main project.
     ...(authReuse ? [{ name: 'setup', testMatch: /.*\.setup\.ts/ }] : []),
-    {
-      name: 'chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        // Reuse the saved login state when auth reuse is on.
-        ...(authReuse ? { storageState: authStatePath() } : {}),
-      },
-      // Never run *.setup.ts as ordinary tests.
-      testIgnore: /.*\.setup\.ts/,
-      // Wait for the login setup to finish first.
-      ...(authReuse ? { dependencies: ['setup'] } : {}),
-    },
+    // PC browser (non-mobile). Default target — see scripts/run-tests.js.
+    browserProject('chromium', devices['Desktop Chrome']),
+    // Mobile Chrome on an emulated Android device. Run via `npm run test android`.
+    browserProject('mobile-android', devices['Pixel 5']),
+    // Mobile Safari on an emulated iPhone. Run via `npm run test ios`.
+    browserProject('mobile-ios', devices['iPhone 14']),
     // { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
     // { name: 'webkit',  use: { ...devices['Desktop Safari'] } },
   ],
